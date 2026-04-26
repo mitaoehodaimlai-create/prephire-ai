@@ -223,6 +223,152 @@
   </div>
 </div>
 
+<!-- ═══ STUDENT HOME ═══ -->
+<div id="s-student" class="screen">
+  <div class="container">
+    <div class="mitaoe-bar">
+      <svg width="110" height="42" viewBox="0 0 260 72" style="background:#fff;border-radius:7px;padding:3px 6px;flex-shrink:0">
+        <text x="6" y="52" font-family="'Arial Black','Arial',sans-serif" font-size="52" font-weight="900" fill="#172059" letter-spacing="-1">MIT</text>
+        <line x1="96" y1="6" x2="96" y2="66" stroke="#172059" stroke-width="2"/>
+        <text x="108" y="32" font-family="'Arial','Helvetica',sans-serif" font-size="19" font-weight="400" fill="#172059">Academy of</text>
+        <text x="108" y="57" font-family="'Arial','Helvetica',sans-serif" font-size="19" font-weight="400" fill="#172059">Engineering</text>
+      </svg>
+      <div>
+        <div class="mitaoe-name">MITAOE Skillora</div>
+        <div class="mitaoe-sub">Student Interview Practice</div>
+      </div>
+      <button class="btn btn-ghost" style="margin-left:auto;font-size:12px;padding:6px 12px" onclick="doLogout()">Sign out</button>
+    </div>
+
+    <div class="card mb2" style="padding:12px 16px;background:var(--purple-l);border-color:rgba(127,119,221,.3)">
+      <div class="flex-between">
+        <div>
+          <div style="font-size:18px;font-weight:700" id="stu-username"></div>
+          <div style="font-size:12px;color:var(--text2);margin-top:2px" id="stu-year"></div>
+        </div>
+        <span class="badge badge-purple">Student</span>
+      </div>
+    </div>
+
+    <div class="card mb2" style="padding:10px 14px">
+      <div class="flex" id="stu-perm-bar">
+        <span style="font-size:12px;color:var(--text2)">Checking permissions…</span>
+      </div>
+    </div>
+
+    <div class="card mb2">
+      <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:10px">Select Interview Domain</div>
+      <div class="domain-grid" id="stu-domain-grid"></div>
+    </div>
+
+    <div class="card mb2">
+      <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:10px">Difficulty</div>
+      <div class="flex" style="gap:8px">
+        <button class="diff-btn" onclick="setLevel(this,'Beginner')">Beginner</button>
+        <button class="diff-btn active" onclick="setLevel(this,'Intermediate')">Intermediate</button>
+        <button class="diff-btn" onclick="setLevel(this,'Advanced')">Advanced</button>
+      </div>
+    </div>
+
+    <div class="card mb2" style="padding:10px 16px">
+      <div class="flex-between">
+        <div>
+          <div style="font-size:14px;font-weight:500">AI voice responses</div>
+          <div style="font-size:12px;color:var(--text2)">Questions read aloud</div>
+        </div>
+        <button id="stu-voice-toggle" class="toggle" onclick="toggleVoice()" style="background:var(--purple)">
+          <div class="toggle-thumb" style="left:22px"></div>
+        </button>
+      </div>
+    </div>
+
+    <button id="stu-start-btn" class="btn btn-full" disabled
+      style="font-size:15px;padding:14px;background:var(--bg3);color:var(--text3);border:none;cursor:not-allowed"
+      onclick="beginIntro()">Select a domain to begin</button>
+
+    <div id="stu-history-section" style="display:none;margin-top:1.5rem">
+      <div style="font-size:13px;color:var(--text2);font-weight:600;margin-bottom:8px">My recent sessions</div>
+      <div id="stu-history-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FACULTY PORTAL ═══ -->
+<div id="s-faculty" class="screen">
+  <div class="container">
+    <div class="mitaoe-bar">
+      <svg width="110" height="42" viewBox="0 0 260 72" style="background:#fff;border-radius:7px;padding:3px 6px;flex-shrink:0">
+        <text x="6" y="52" font-family="'Arial Black','Arial',sans-serif" font-size="52" font-weight="900" fill="#172059" letter-spacing="-1">MIT</text>
+        <line x1="96" y1="6" x2="96" y2="66" stroke="#172059" stroke-width="2"/>
+        <text x="108" y="32" font-family="'Arial','Helvetica',sans-serif" font-size="19" font-weight="400" fill="#172059">Academy of</text>
+        <text x="108" y="57" font-family="'Arial','Helvetica',sans-serif" font-size="19" font-weight="400" fill="#172059">Engineering</text>
+      </svg>
+      <div>
+        <div class="mitaoe-name">MITAOE Skillora — Faculty Portal</div>
+        <div class="mitaoe-sub">Domain submission · <span id="fac-username"></span></div>
+      </div>
+      <button class="btn btn-ghost" style="margin-left:auto;font-size:12px;padding:6px 12px" onclick="doLogout()">Sign out</button>
+    </div>
+
+    <div style="background:var(--teal-l);border:1px solid rgba(29,158,117,.3);border-radius:var(--radius);padding:10px 14px;margin-bottom:1.25rem;display:flex;align-items:center;gap:10px">
+      <span style="font-size:20px">🎓</span>
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--teal)" id="fac-dept"></div>
+        <div style="font-size:12px;color:var(--text2);margin-top:2px">Submit domains and questions. Admin approval required before students can access them.</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" id="fac-tab-add" onclick="setFacTab('add')">➕ Add Domain</button>
+      <button class="tab" id="fac-tab-subs" onclick="setFacTab('subs')">📋 My Submissions</button>
+    </div>
+
+    <!-- Add Domain Panel -->
+    <div id="fac-panel-add">
+      <div class="card mb2">
+        <div class="grid2 mb2">
+          <div><label class="label">Domain name</label><input id="fac-domain-name" class="input" placeholder="e.g. Data Science"/></div>
+          <div><label class="label">Emoji icon</label><input id="fac-domain-icon" class="input" placeholder="📊" maxlength="4"/></div>
+        </div>
+        <div class="mb2"><label class="label">Short description</label><input id="fac-domain-desc" class="input" placeholder="e.g. Statistics, ML basics, EDA"/></div>
+
+        <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px">Question source</div>
+        <div class="flex" style="gap:6px;margin-bottom:14px">
+          <button class="qmode-btn fac-qmode-btn active" onclick="setFacQMode('manual')"><span class="qmode-icon">✏️</span>Manual</button>
+          <button class="qmode-btn fac-qmode-btn" onclick="setFacQMode('template')"><span class="qmode-icon">📋</span>Template</button>
+          <button class="qmode-btn fac-qmode-btn" onclick="setFacQMode('bulk')"><span class="qmode-icon">📃</span>Bulk paste</button>
+        </div>
+
+        <div id="fac-qm-manual">
+          <div id="fac-q-rows"></div>
+          <button class="btn btn-ghost" style="width:100%;font-size:12px;margin-top:6px" onclick="addFacQRow()">+ Add question</button>
+        </div>
+
+        <div id="fac-qm-template" style="display:none">
+          <div id="fac-tpl-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px"></div>
+          <div id="fac-tpl-preview" style="display:none">
+            <div style="font-size:11px;font-weight:600;color:var(--text2);margin-bottom:6px">Preview questions:</div>
+            <div id="fac-tpl-preview-list" style="display:flex;flex-direction:column;gap:4px;max-height:160px;overflow-y:auto"></div>
+            <button class="btn btn-teal" style="width:100%;margin-top:10px;font-size:12px" onclick="useFacTemplate()">Use this template →</button>
+          </div>
+        </div>
+
+        <div id="fac-qm-bulk" style="display:none">
+          <div style="font-size:11px;color:var(--text2);margin-bottom:6px">Paste questions — one per line:</div>
+          <textarea id="fac-bulk-text" class="input textarea" rows="6" placeholder="What is polymorphism?&#10;Explain SOLID principles.&#10;What is dependency injection?"></textarea>
+        </div>
+
+        <button class="btn btn-teal btn-full mt2" onclick="submitFacDomain()">📤 Submit for Admin Approval</button>
+      </div>
+    </div>
+
+    <!-- Submissions Panel -->
+    <div id="fac-panel-subs" style="display:none">
+      <div id="fac-subs-list"></div>
+    </div>
+  </div>
+</div>
+
 <!-- ═══ ADMIN DASHBOARD ═══ -->
 <div id="s-admin" class="screen">
   <div class="container">
@@ -234,61 +380,31 @@
         <text x="108" y="57" font-family="'Arial','Helvetica',sans-serif" font-size="19" font-weight="400" fill="#172059">Engineering</text>
       </svg>
       <div>
-        <div class="mitaoe-name">MITAOE Skillora — Admin Panel</div>
-        <div class="mitaoe-sub">Restricted access · <span id="admin-username"></span></div>
+        <div class="mitaoe-name">MITAOE Skillora — Admin Dashboard</div>
+        <div class="mitaoe-sub">Full access · <span id="adm-username"></span></div>
       </div>
       <button class="btn btn-ghost" style="margin-left:auto;font-size:12px;padding:6px 12px" onclick="doLogout()">Sign out</button>
     </div>
 
-    <!-- Restricted notice -->
     <div style="background:var(--amber-l);border:1px solid rgba(186,117,23,.4);border-radius:var(--radius);padding:10px 14px;margin-bottom:1.25rem;display:flex;align-items:center;gap:10px">
       <span style="font-size:20px">🔒</span>
       <div>
         <div style="font-size:13px;font-weight:600;color:var(--amber)">Admin — Restricted Access</div>
-        <div style="font-size:12px;color:var(--text2);margin-top:2px">You can manage domains and view session activity. Interview participation is disabled for admin accounts.</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:2px">Approve faculty-submitted domains · monitor student performance · manage all users.</div>
       </div>
     </div>
 
-    <!-- Stats row -->
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem">
-      <div class="card" style="text-align:center;padding:1rem">
-        <div style="font-size:28px;font-weight:700;color:var(--purple)" id="adm-stat-sessions">0</div>
-        <div style="font-size:11px;color:var(--text2);margin-top:3px">Total Sessions</div>
-      </div>
-      <div class="card" style="text-align:center;padding:1rem">
-        <div style="font-size:28px;font-weight:700;color:var(--teal)" id="adm-stat-domains">0</div>
-        <div style="font-size:11px;color:var(--text2);margin-top:3px">Domains</div>
-      </div>
-      <div class="card" style="text-align:center;padding:1rem">
-        <div style="font-size:28px;font-weight:700;color:var(--amber)" id="adm-stat-users">0</div>
-        <div style="font-size:11px;color:var(--text2);margin-top:3px">Registered Users</div>
-      </div>
+    <div class="tabs" style="flex-wrap:wrap">
+      <button class="tab" id="adm-tab-pending" onclick="setAdmTab('pending')">⏳ Pending <span id="adm-pending-count" style="background:var(--red);color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;margin-left:3px;vertical-align:middle">0</span></button>
+      <button class="tab" id="adm-tab-analytics" onclick="setAdmTab('analytics')">📊 Analytics <span id="adm-analytics-count" style="background:var(--purple);color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;margin-left:3px;vertical-align:middle">0</span></button>
+      <button class="tab" id="adm-tab-domains" onclick="setAdmTab('domains')">🗂 Domains</button>
+      <button class="tab" id="adm-tab-users" onclick="setAdmTab('users')">👥 Users</button>
     </div>
 
-    <!-- Domain manager button -->
-    <div class="card mb2" style="padding:12px 16px">
-      <div class="flex-between">
-        <div>
-          <div style="font-size:14px;font-weight:600">Domain Manager</div>
-          <div style="font-size:12px;color:var(--text2)">Add, edit or remove interview domains and question banks</div>
-        </div>
-        <button class="btn btn-teal" onclick="openDomainMgr()">⚙ Manage domains</button>
-      </div>
-    </div>
-
-    <!-- All users list -->
-    <div class="card mb2">
-      <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:10px">Registered Users</div>
-      <div id="adm-user-list"></div>
-    </div>
-
-    <!-- Recent sessions -->
-    <div class="card mb2">
-      <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:10px">Recent Interview Sessions</div>
-      <div id="adm-session-list">
-        <div style="font-size:12px;color:var(--text3);text-align:center;padding:16px">No sessions recorded yet.</div>
-      </div>
-    </div>
+    <div id="adm-panel-pending"><div id="adm-pending-list" class="mt2"></div></div>
+    <div id="adm-panel-analytics" style="display:none"><div id="adm-analytics-list" class="mt2"></div></div>
+    <div id="adm-panel-domains"   style="display:none"><div id="adm-domains-list"   class="mt2"></div></div>
+    <div id="adm-panel-users"     style="display:none"><div id="adm-users-list"     class="mt2"></div></div>
   </div>
 </div>
 
@@ -540,7 +656,7 @@
         <div class="mitaoe-name">Interview Report</div>
         <div class="mitaoe-sub" id="rpt-subtitle"></div>
       </div>
-      <button class="btn btn-ghost" style="margin-left:auto;font-size:12px;padding:6px 12px" onclick="goHome()">Home</button>
+      <button class="btn btn-ghost" style="margin-left:auto;font-size:12px;padding:6px 12px" onclick="goRoleHome()">Home</button>
     </div>
 
     <div id="rpt-integrity" class="integrity-box mb2"></div>
@@ -754,23 +870,22 @@ const TIPS_BANK = {
 // ═══════════════════════════════════════════════════════════
 const S = {
   user: null,
-  domains: JSON.parse(localStorage.getItem('ph_domains') || 'null') || defaultDomains(),
+  domains: loadDomains(),
   selectedDomain: null,
   level: 'Intermediate',
   voiceEnabled: true,
   messages: [],
   sessionData: [],
   qCount: 0,
-  qList: [],        // 5 questions picked for this session
+  qList: [],
   timer: 90,
   timerInterval: null,
   introTimer: 120,
   introInterval: null,
   procWarnings: [],
   tabSwitches: 0,
-  history: JSON.parse(localStorage.getItem('ph_history') || '[]'),
+  history: [],
   introText: '',
-  // domain manager
   domTab: 'manage',
   qMode: 'manual',
   selectedTemplate: null,
@@ -778,14 +893,25 @@ const S = {
 };
 
 function defaultDomains(){
+  const meta={status:'approved',submittedBy:'admin@mitaoe.ac.in',submittedByName:'Admin',submittedAt:'2025-01-01',approvedAt:'2025-01-01'};
   return [
     {id:'technical',label:'Technical',icon:'⚙',desc:'DSA, System Design, Coding',
-     questions:['Explain time complexity of binary search.','What is a RESTful API and its key principles?','Describe your approach to debugging a complex production issue.','What is the difference between a stack and a queue?','Explain Object-Oriented Programming principles.']},
+     questions:['Explain time complexity of binary search.','What is a RESTful API and its key principles?','Describe your approach to debugging a complex production issue.','What is the difference between a stack and a queue?','Explain Object-Oriented Programming principles.'],...meta},
     {id:'hr',label:'HR',icon:'👤',desc:'Behavioral, Soft Skills',
-     questions:['Tell me about yourself.','Describe a challenge you overcame at work or college.','Where do you see yourself in 5 years?','How do you handle pressure and tight deadlines?','Describe a time you worked in a team and resolved a conflict.']},
+     questions:['Tell me about yourself.','Describe a challenge you overcame at work or college.','Where do you see yourself in 5 years?','How do you handle pressure and tight deadlines?','Describe a time you worked in a team and resolved a conflict.'],...meta},
     {id:'aptitude',label:'Aptitude',icon:'🧮',desc:'Quantitative, Logical',
-     questions:['If a train travels 60 km in 45 minutes, what is its speed in km/h?','Find the odd one out: 2, 3, 5, 7, 9, 11. Explain your reasoning.','A pipe fills a tank in 6 hours. How long to fill 3/4 of the tank?','What comes next in the series: 1, 4, 9, 16, 25, …?','A shop offers 20% discount on a ₹500 item. What is the final price?']},
+     questions:['If a train travels 60 km in 45 minutes, what is its speed in km/h?','Find the odd one out: 2, 3, 5, 7, 9, 11. Explain your reasoning.','A pipe fills a tank in 6 hours. How long to fill 3/4 of the tank?','What comes next in the series: 1, 4, 9, 16, 25, …?','A shop offers 20% discount on a ₹500 item. What is the final price?'],...meta},
   ];
+}
+
+function loadDomains(){
+  let d=JSON.parse(localStorage.getItem('sk_domains')||'null');
+  if(!d){
+    // Migrate from old key if exists
+    const old=JSON.parse(localStorage.getItem('ph_domains')||'null');
+    if(old) d=old.map(x=>({status:'approved',submittedBy:'admin@mitaoe.ac.in',submittedByName:'Admin',submittedAt:'2025-01-01',...x}));
+  }
+  return d||defaultDomains();
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -871,8 +997,9 @@ function doLogin(){
 
   $('auth-btn').textContent='Signing in…';
   setTimeout(()=>{
-    if(S.user.role==='Admin') goAdmin();
-    else goHome();
+    if(S.user.role==='Admin')   goAdmin();
+    else if(S.user.role==='Faculty') goFaculty();
+    else goStudent();
   },600);
 }
 
@@ -883,50 +1010,325 @@ function doLogout(){
 }
 
 // ═══════════════════════════════════════════════════════════
-//  HOME
+//  ROLE HOME ROUTING
 // ═══════════════════════════════════════════════════════════
-async function goHome(){
-  setScreen('home');
-  $('home-username').textContent=S.user.name;
-  $('home-role').textContent=S.user.role;
-  renderDomainGrid(); renderHistory(); await checkPerms();
+function goRoleHome(){
+  stopSpeaking();
+  if(!S.user) return setScreen('auth');
+  if(S.user.role==='Faculty') return goFaculty();
+  if(S.user.role==='Admin')   return goAdmin();
+  goStudent();
+}
+function goHome(){ goRoleHome(); }
+
+// ═══════════════════════════════════════════════════════════
+//  STUDENT
+// ═══════════════════════════════════════════════════════════
+async function goStudent(){
+  S.history=JSON.parse(localStorage.getItem('sk_hist_'+S.user.email)||'[]');
+  setScreen('student');
+  $('stu-username').textContent=S.user.name;
+  $('stu-year').textContent=S.user.year;
+  S.selectedDomain=null;
+  const btn=$('stu-start-btn');
+  btn.textContent='Select a domain to begin';
+  btn.style.background='var(--bg3)'; btn.style.color='var(--text3)'; btn.disabled=true;
+  renderStudentDomains(); renderStudentHistory(); await checkPermsStudent();
+}
+function renderStudentDomains(){
+  const approved=S.domains.filter(d=>d.status==='approved');
+  const g=$('stu-domain-grid'); g.innerHTML='';
+  if(!approved.length){
+    g.innerHTML='<div style="grid-column:1/-1;text-align:center;font-size:13px;color:var(--text2);padding:20px">No domains approved yet. Please check back later.</div>';
+    return;
+  }
+  approved.forEach(d=>{
+    const el=document.createElement('div');
+    el.className='domain-card'+(S.selectedDomain===d.id?' selected':'');
+    el.innerHTML=`<div class="domain-icon">${d.icon}</div><div class="domain-name">${d.label}</div><div class="domain-desc">${d.desc}</div>`;
+    el.onclick=()=>selectStudentDomain(d.id);
+    g.appendChild(el);
+  });
+}
+function selectStudentDomain(id){
+  S.selectedDomain=id; renderStudentDomains();
+  const d=S.domains.find(x=>x.id===id);
+  const btn=$('stu-start-btn');
+  btn.textContent=`▶  Start Interview — ${d.label}`;
+  btn.style.background='#7F77DD'; btn.style.color='#fff'; btn.style.cursor='pointer';
+  btn.disabled=false;
+}
+function renderStudentHistory(){
+  const sec=$('stu-history-section');
+  if(!S.history.length){sec.style.display='none';return;}
+  sec.style.display='block';
+  const list=$('stu-history-list'); list.innerHTML='';
+  [...S.history].reverse().slice(0,4).forEach(h=>{
+    const c=h.score>=75?'#639922':h.score>=55?'#BA7517':'#D85A30';
+    list.innerHTML+=`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:6px">
+      <div><div style="font-size:13px;font-weight:500">${h.domain}</div><div style="font-size:11px;color:var(--text2)">${h.level} · ${h.date}</div></div>
+      <div style="font-size:18px;font-weight:700;color:${c}">${h.score}</div></div>`;
+  });
+}
+async function checkPermsStudent(){
+  let cam=false,mic=false;
+  try{const s=await navigator.mediaDevices.getUserMedia({video:true,audio:false});s.getTracks().forEach(t=>t.stop());cam=true;}catch{}
+  try{const s=await navigator.mediaDevices.getUserMedia({video:false,audio:true});s.getTracks().forEach(t=>t.stop());mic=true;}catch{}
+  $('stu-perm-bar').innerHTML=
+    `<span style="font-size:11px;display:flex;align-items:center;gap:4px">${dot(cam?'#639922':'#E24B4A')}${cam?' Camera ready':' Camera blocked'}</span>
+     <span style="font-size:11px;display:flex;align-items:center;gap:4px;margin-left:10px">${dot(mic?'#639922':'#E24B4A')}${mic?' Mic ready':' Mic blocked'}</span>`;
 }
 
+// ═══════════════════════════════════════════════════════════
+//  FACULTY
+// ═══════════════════════════════════════════════════════════
+function goFaculty(){
+  setScreen('faculty');
+  $('fac-username').textContent=S.user.name;
+  $('fac-dept').textContent=S.user.year||S.user.name;
+  setFacTab('add');
+}
+function setFacTab(t){
+  ['add','subs'].forEach(x=>{
+    $('fac-tab-'+x).classList.toggle('active',x===t);
+    $('fac-panel-'+x).style.display=x===t?'block':'none';
+  });
+  if(t==='add')  initFacAddTab();
+  if(t==='subs') renderFacSubmissions();
+}
+function initFacAddTab(){
+  S.qMode='manual'; S.pendingManualQs=['']; S.selectedTemplate=null;
+  $('fac-domain-name').value=''; $('fac-domain-icon').value=''; $('fac-domain-desc').value='';
+  if($('fac-bulk-text')) $('fac-bulk-text').value='';
+  document.querySelectorAll('.fac-qmode-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
+  $('fac-qm-manual').style.display='block';
+  $('fac-qm-template').style.display='none';
+  $('fac-qm-bulk').style.display='none';
+  renderFacQRows(); renderFacTplGrid();
+}
+function setFacQMode(m){
+  const modes=['manual','template','bulk'];
+  document.querySelectorAll('.fac-qmode-btn').forEach((b,i)=>b.classList.toggle('active',modes[i]===m));
+  $('fac-qm-manual').style.display  =m==='manual'  ?'block':'none';
+  $('fac-qm-template').style.display=m==='template'?'block':'none';
+  $('fac-qm-bulk').style.display    =m==='bulk'    ?'block':'none';
+  S.qMode=m;
+}
+function renderFacQRows(){
+  $('fac-q-rows').innerHTML=S.pendingManualQs.map((q,i)=>`
+    <div class="flex" style="margin-bottom:6px">
+      <input class="input" style="flex:1" value="${q.replace(/"/g,'&quot;')}" placeholder="Question ${i+1}…"
+        oninput="S.pendingManualQs[${i}]=this.value"/>
+      <button class="btn btn-ghost" style="padding:6px 9px;flex-shrink:0;color:var(--red)" onclick="removeFacQRow(${i})">✕</button>
+    </div>`).join('');
+}
+function addFacQRow(){ S.pendingManualQs.push(''); renderFacQRows(); }
+function removeFacQRow(i){ S.pendingManualQs.splice(i,1); renderFacQRows(); }
+function renderFacTplGrid(){
+  $('fac-tpl-grid').innerHTML=Object.entries(TEMPLATES).map(([name,t])=>`
+    <button class="tpl-btn${S.selectedTemplate===name?' active':''}" onclick="selectFacTemplate('${name}')">
+      <span>${t.icon}</span>${name}
+    </button>`).join('');
+}
+function selectFacTemplate(name){
+  S.selectedTemplate=name; renderFacTplGrid();
+  const t=TEMPLATES[name];
+  $('fac-tpl-preview-list').innerHTML=t.questions.map((q,i)=>`
+    <div style="font-size:12px;padding:4px 8px;background:var(--bg3);border-radius:6px;color:var(--text2)">
+      <span style="color:var(--purple);font-weight:600">${i+1}.</span> ${q}
+    </div>`).join('');
+  show('fac-tpl-preview');
+}
+function useFacTemplate(){
+  if(!S.selectedTemplate) return;
+  if(!$('fac-domain-name').value.trim()) $('fac-domain-name').value=S.selectedTemplate;
+  if(!$('fac-domain-icon').value.trim()) $('fac-domain-icon').value=TEMPLATES[S.selectedTemplate].icon;
+  if(!$('fac-domain-desc').value.trim()) $('fac-domain-desc').value=TEMPLATES[S.selectedTemplate].desc;
+}
+function submitFacDomain(){
+  const name=$('fac-domain-name').value.trim();
+  if(!name){alert('Please enter a domain name.');return;}
+  let qs=[];
+  if(S.qMode==='manual')     qs=S.pendingManualQs.filter(q=>q.trim());
+  else if(S.qMode==='template'&&S.selectedTemplate) qs=TEMPLATES[S.selectedTemplate].questions;
+  else if(S.qMode==='bulk')  qs=$('fac-bulk-text').value.split('\n').filter(l=>l.trim());
+  if(!qs.length){alert('Please add at least one question.');return;}
+  S.domains.push({
+    id:uid(), label:name,
+    icon:$('fac-domain-icon').value.trim()||'📚',
+    desc:$('fac-domain-desc').value.trim()||name,
+    questions:qs,
+    status:'pending',
+    submittedBy:S.user.email, submittedByName:S.user.name,
+    submittedAt:new Date().toLocaleDateString()
+  });
+  localStorage.setItem('sk_domains',JSON.stringify(S.domains));
+  alert(`✅ "${name}" submitted for admin approval!`);
+  setFacTab('subs');
+}
+function renderFacSubmissions(){
+  const mine=S.domains.filter(d=>d.submittedBy===S.user.email);
+  const list=$('fac-subs-list');
+  if(!mine.length){
+    list.innerHTML='<div style="text-align:center;font-size:13px;color:var(--text2);padding:30px">No submissions yet.<br>Use the "Add Domain" tab to submit your first domain.</div>';
+    return;
+  }
+  list.innerHTML=mine.map(d=>{
+    const sc={approved:'badge-teal',pending:'badge-amber',rejected:'badge-red'}[d.status]||'badge-amber';
+    const sl={approved:'Approved ✓',pending:'Pending ⏳',rejected:'Rejected ✕'}[d.status]||d.status;
+    return`<div style="padding:10px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px">
+      <div class="flex-between mb1">
+        <div class="flex" style="gap:8px">
+          <span style="font-size:20px">${d.icon}</span>
+          <div><div style="font-size:14px;font-weight:600">${d.label}</div><div style="font-size:11px;color:var(--text3)">${d.questions?.length||0} questions · ${d.submittedAt||''}</div></div>
+        </div>
+        <span class="badge ${sc}">${sl}</span>
+      </div>
+      <div style="font-size:12px;color:var(--text2)">${d.desc}</div>
+      ${d.status==='rejected'&&d.rejectReason?`<div style="font-size:11px;color:var(--red);margin-top:5px">⚠ Reason: ${d.rejectReason}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  ADMIN
+// ═══════════════════════════════════════════════════════════
 function goAdmin(){
   setScreen('admin');
-  $('admin-username').textContent=S.user.name;
-
-  // Stats
-  const allHistory=JSON.parse(localStorage.getItem('ph_history')||'[]');
-  $('adm-stat-sessions').textContent=allHistory.length;
-  $('adm-stat-domains').textContent=S.domains.length;
-  $('adm-stat-users').textContent=USERS.length;
-
-  // User list
+  $('adm-username').textContent=S.user.name;
+  setAdmTab('pending');
+}
+function setAdmTab(t){
+  ['pending','analytics','domains','users'].forEach(x=>{
+    $('adm-tab-'+x).classList.toggle('active',x===t);
+    $('adm-panel-'+x).style.display=x===t?'block':'none';
+  });
+  if(t==='pending')   renderAdmPending();
+  if(t==='analytics') renderAdmAnalytics();
+  if(t==='domains')   renderAdmDomains();
+  if(t==='users')     renderAdmUsers();
+}
+function renderAdmPending(){
+  const pending=S.domains.filter(d=>d.status==='pending');
+  $('adm-pending-count').textContent=pending.length;
+  if(!pending.length){
+    $('adm-pending-list').innerHTML='<div style="text-align:center;font-size:13px;color:var(--text2);padding:30px">No pending approvals. All submissions have been reviewed. ✓</div>';
+    return;
+  }
+  $('adm-pending-list').innerHTML=pending.map(d=>`
+    <div style="padding:12px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:10px">
+      <div class="flex-between mb1">
+        <div class="flex" style="gap:10px">
+          <span style="font-size:22px">${d.icon}</span>
+          <div>
+            <div style="font-size:14px;font-weight:600">${d.label}</div>
+            <div style="font-size:11px;color:var(--text3)">by ${d.submittedByName} · ${d.submittedAt||''}</div>
+          </div>
+        </div>
+        <span class="badge badge-amber">Pending</span>
+      </div>
+      <div style="font-size:12px;color:var(--text2);margin-bottom:8px">${d.desc}</div>
+      <div style="font-size:11px;color:var(--text2);background:var(--bg2);border-radius:8px;padding:8px 10px;margin-bottom:10px;max-height:90px;overflow-y:auto">
+        ${(d.questions||[]).slice(0,4).map((q,i)=>`<div style="margin-bottom:3px">${i+1}. ${q}</div>`).join('')}
+        ${(d.questions||[]).length>4?`<div style="color:var(--text3)">+${d.questions.length-4} more questions…</div>`:''}
+      </div>
+      <div class="flex" style="gap:8px">
+        <button class="btn btn-teal" style="flex:1;font-size:13px" onclick="admApprove('${d.id}')">✓ Approve</button>
+        <button class="btn" style="flex:1;font-size:13px;background:var(--red-l);color:var(--red);border:1px solid rgba(226,75,74,.4)" onclick="admReject('${d.id}')">✕ Reject</button>
+      </div>
+    </div>`).join('');
+}
+function admApprove(id){
+  const d=S.domains.find(x=>x.id===id); if(!d) return;
+  d.status='approved'; d.approvedAt=new Date().toLocaleDateString();
+  localStorage.setItem('sk_domains',JSON.stringify(S.domains));
+  renderAdmPending(); renderAdmDomains();
+  showAdmToast(`✅ "${d.label}" approved — now visible to students.`);
+}
+function admReject(id){
+  const reason=prompt('Optional: reason for rejection');
+  const d=S.domains.find(x=>x.id===id); if(!d) return;
+  d.status='rejected'; d.rejectReason=reason||''; d.rejectedAt=new Date().toLocaleDateString();
+  localStorage.setItem('sk_domains',JSON.stringify(S.domains));
+  renderAdmPending(); renderAdmDomains();
+  showAdmToast(`"${d.label}" rejected.`,'#E24B4A');
+}
+function admRevoke(id){
+  const d=S.domains.find(x=>x.id===id); if(!d) return;
+  if(!confirm(`Revoke approval for "${d.label}"? Students won't see it.`)) return;
+  d.status='pending'; delete d.approvedAt;
+  localStorage.setItem('sk_domains',JSON.stringify(S.domains));
+  renderAdmDomains(); renderAdmPending();
+}
+function showAdmToast(msg,color='#1D9E75'){
+  const t=document.createElement('div');
+  t.style.cssText=`position:fixed;bottom:20px;right:20px;background:${color};color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:500;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.4);animation:fadein .3s ease`;
+  t.textContent=msg; document.body.appendChild(t);
+  setTimeout(()=>t.remove(),3000);
+}
+function renderAdmAnalytics(){
+  const all=JSON.parse(localStorage.getItem('sk_all_sessions')||'[]');
+  $('adm-analytics-count').textContent=all.length;
+  if(!all.length){
+    $('adm-analytics-list').innerHTML='<div style="text-align:center;font-size:13px;color:var(--text2);padding:30px">No student sessions recorded yet.</div>';
+    return;
+  }
+  const byStudent={};
+  all.forEach(s=>{ if(!byStudent[s.email]) byStudent[s.email]={name:s.name,email:s.email,sessions:[]}; byStudent[s.email].sessions.push(s); });
+  $('adm-analytics-list').innerHTML=Object.values(byStudent).map(stu=>{
+    const avg=Math.round(stu.sessions.reduce((a,s)=>a+s.score,0)/stu.sessions.length);
+    const c=avg>=75?'#639922':avg>=55?'#BA7517':'#D85A30';
+    return`<div style="padding:12px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px">
+      <div class="flex-between mb1">
+        <div><div style="font-size:13px;font-weight:600">${stu.name}</div><div style="font-size:11px;color:var(--text3)">${stu.email}</div></div>
+        <div style="text-align:right"><div style="font-size:22px;font-weight:700;color:${c}">${avg}</div><div style="font-size:10px;color:var(--text2)">avg score</div></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px">
+        ${stu.sessions.map(s=>`<span style="font-size:11px;padding:2px 9px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);color:var(--text2)">${s.domain} <span style="font-weight:600;color:${s.score>=75?'#639922':s.score>=55?'#BA7517':'#D85A30'}">${s.score}</span></span>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+function renderAdmDomains(){
+  $('adm-domains-list').innerHTML=S.domains.map(d=>{
+    const sc={approved:'badge-teal',pending:'badge-amber',rejected:'badge-red'}[d.status]||'badge-amber';
+    const sl={approved:'Approved',pending:'Pending',rejected:'Rejected'}[d.status]||d.status;
+    return`<div style="padding:10px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:6px">
+      <div class="flex-between">
+        <div class="flex" style="gap:8px">
+          <span style="font-size:18px">${d.icon}</span>
+          <div><div style="font-size:13px;font-weight:500">${d.label}</div>
+          <div style="font-size:11px;color:var(--text3)">${d.questions?.length||0} Q · by ${d.submittedByName||'Admin'}</div></div>
+        </div>
+        <div class="flex" style="gap:6px">
+          <span class="badge ${sc}">${sl}</span>
+          ${d.status!=='approved'?`<button class="btn btn-teal" style="font-size:10px;padding:3px 8px" onclick="admApprove('${d.id}')">Approve</button>`:''}
+          ${d.status==='approved'?`<button class="btn btn-ghost" style="font-size:10px;padding:3px 8px;color:var(--red)" onclick="admRevoke('${d.id}')">Revoke</button>`:''}
+        </div>
+      </div>
+    </div>`;
+  }).join('')||'<div style="text-align:center;font-size:13px;color:var(--text2);padding:20px">No domains yet.</div>';
+}
+function renderAdmUsers(){
   const roleColor={Student:'var(--purple)',Faculty:'var(--teal)',Admin:'var(--amber)'};
-  const roleBg   ={Student:'var(--purple-l)',Faculty:'var(--teal-l)',Admin:'var(--amber-l)'};
-  $('adm-user-list').innerHTML=USERS.map(u=>`
-    <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:5px">
+  const roleBg={Student:'var(--purple-l)',Faculty:'var(--teal-l)',Admin:'var(--amber-l)'};
+  const allSess=JSON.parse(localStorage.getItem('sk_all_sessions')||'[]');
+  $('adm-users-list').innerHTML=USERS.map(u=>{
+    const uss=allSess.filter(s=>s.email===u.email);
+    const avg=uss.length?Math.round(uss.reduce((a,s)=>a+s.score,0)/uss.length):null;
+    const c=avg!==null?(avg>=75?'#639922':avg>=55?'#BA7517':'#D85A30'):null;
+    return`<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:5px">
       <div style="width:34px;height:34px;border-radius:50%;background:${roleBg[u.role]};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:${roleColor[u.role]};flex-shrink:0">
         ${u.name.split(' ').map(w=>w[0]).slice(0,2).join('')}
       </div>
       <div style="flex:1">
         <div style="font-size:13px;font-weight:500">${u.name}</div>
-        <div style="font-size:11px;color:var(--text3)">${u.email}</div>
+        <div style="font-size:11px;color:var(--text3)">${u.year}</div>
       </div>
       <span style="font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;background:${roleBg[u.role]};color:${roleColor[u.role]}">${u.role}</span>
-    </div>`).join('');
-
-  // Session history
-  if(allHistory.length){
-    $('adm-session-list').innerHTML=[...allHistory].reverse().slice(0,10).map(h=>{
-      const c=h.score>=75?'#639922':h.score>=55?'#BA7517':'#D85A30';
-      return`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:5px">
-        <div><div style="font-size:13px;font-weight:500">${h.domain}</div>
-        <div style="font-size:11px;color:var(--text2)">${h.level} · ${h.date}${h.warnings?' · ⚠ '+h.warnings+' warning(s)':''}</div></div>
-        <div style="font-size:18px;font-weight:700;color:${c}">${h.score}</div></div>`;
-    }).join('');
-  }
+      ${avg!==null?`<span style="font-size:14px;font-weight:700;color:${c}">${avg}</span>`:`<span style="font-size:11px;color:var(--text3)">—</span>`}
+    </div>`;
+  }).join('');
 }
 async function checkPerms(){
   let cam=false,mic=false;
@@ -960,9 +1362,11 @@ function setLevel(btn,lvl){
 }
 function toggleVoice(){
   S.voiceEnabled=!S.voiceEnabled;
-  const t=$('voice-toggle'),thumb=t.querySelector('.toggle-thumb');
-  t.style.background=S.voiceEnabled?'#7F77DD':'var(--bg3)';
-  thumb.style.left=S.voiceEnabled?'22px':'2px';
+  ['voice-toggle','stu-voice-toggle'].forEach(id=>{
+    const t=$(id); if(!t) return;
+    t.style.background=S.voiceEnabled?'#7F77DD':'var(--bg3)';
+    t.querySelector('.toggle-thumb').style.left=S.voiceEnabled?'22px':'2px';
+  });
 }
 function renderHistory(){
   const sec=$('history-section');
@@ -1236,8 +1640,17 @@ function generateReport(){
     const procNote=wc===0?'No proctoring issues detected.':wc<=2?`${wc} minor flag(s) noted.`:`${wc} warning(s) recorded during session.`;
 
     const r={...sc, warnCount:wc, strengths, improvements, tip, proctoringNote:procNote};
-    S.history.push({domain:d.label,level:S.level,score:r.overall,date:new Date().toLocaleDateString(),warnings:wc});
-    localStorage.setItem('ph_history',JSON.stringify(S.history));
+    const entry={domain:d.label,level:S.level,score:r.overall,date:new Date().toLocaleDateString(),warnings:wc};
+    S.history.push(entry);
+    localStorage.setItem('sk_hist_'+S.user.email, JSON.stringify(S.history));
+    // Save to global sessions for admin analytics
+    const allSess=JSON.parse(localStorage.getItem('sk_all_sessions')||'[]');
+    allSess.push({name:S.user.name,email:S.user.email,role:S.user.role,
+      domain:d.label,level:S.level,score:r.overall,
+      technical:r.technical,communication:r.communication,
+      confidence:r.confidence,clarity:r.clarity,
+      date:new Date().toLocaleDateString(),warnings:wc});
+    localStorage.setItem('sk_all_sessions',JSON.stringify(allSess));
     showReport(r,d);
   },1800); // slight delay so loading screen is visible
 }
@@ -1299,7 +1712,6 @@ function drawRadar(scores){
     +pts.map(p=>`<text x="${p.lx}" y="${p.ly+4}" text-anchor="middle" font-size="10" fill="#a89ff0" font-weight="500">${p.label}</text>`).join('');
 }
 
-function goHome(){ stopSpeaking(); setScreen('home'); renderHistory(); }
 function practiceAgain(){ stopSpeaking(); beginIntro(); }
 
 // ═══════════════════════════════════════════════════════════
@@ -1434,7 +1846,7 @@ function removeDomain(id){
   if(!confirm('Remove this domain?')) return;
   S.domains=S.domains.filter(d=>d.id!==id);
   if(S.selectedDomain===id) S.selectedDomain=null;
-  localStorage.setItem('ph_domains',JSON.stringify(S.domains));
+  localStorage.setItem('sk_domains',JSON.stringify(S.domains));
   renderDomList(); renderDomainGrid();
 }
 function initAddTab(){
@@ -1505,9 +1917,10 @@ function addNewDomain(){
   else if(S.qMode==='template'&&S.selectedTemplate) qs=TEMPLATES[S.selectedTemplate].questions;
   else if(S.qMode==='bulk') qs=$('bulk-text').value.split('\n').filter(l=>l.trim());
   if(!qs.length){alert('Add at least one question.');return;}
-  S.domains.push({id:uid(),label:name,icon:$('new-domain-icon').value||'📚',desc:$('new-domain-desc').value.trim()||name,questions:qs});
-  localStorage.setItem('ph_domains',JSON.stringify(S.domains));
-  setDomTab('manage'); renderDomainGrid();
+  S.domains.push({id:uid(),label:name,icon:$('new-domain-icon').value||'📚',desc:$('new-domain-desc').value.trim()||name,questions:qs,
+    status:'approved',submittedBy:'admin@mitaoe.ac.in',submittedByName:'Admin',submittedAt:new Date().toLocaleDateString(),approvedAt:new Date().toLocaleDateString()});
+  localStorage.setItem('sk_domains',JSON.stringify(S.domains));
+  setDomTab('manage'); renderDomainGrid(); renderStudentDomains&&renderStudentDomains();
 }
 
 // ═══════════════════════════════════════════════════════════
