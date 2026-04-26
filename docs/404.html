@@ -203,6 +203,92 @@
       <div id="auth-err" style="font-size:12px;color:var(--red);background:var(--red-l);padding:7px 10px;border-radius:8px;margin-bottom:10px;display:none"></div>
       <button id="auth-btn" class="btn btn-primary btn-full" onclick="doLogin()">Sign in →</button>
     </div>
+
+    <!-- Sample login quick-cards -->
+    <div style="margin-top:1.25rem">
+      <div style="font-size:11px;color:var(--text3);text-align:center;margin-bottom:8px;font-weight:500;letter-spacing:.5px;text-transform:uppercase">— Demo accounts — click to auto-fill —</div>
+
+      <!-- Students -->
+      <div style="font-size:10px;color:var(--purple-d);font-weight:700;margin-bottom:5px;letter-spacing:.4px">STUDENTS</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px" id="student-cards"></div>
+
+      <!-- Faculty -->
+      <div style="font-size:10px;color:var(--teal);font-weight:700;margin-bottom:5px;letter-spacing:.4px">FACULTY</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px" id="faculty-cards"></div>
+
+      <!-- Admin -->
+      <div style="font-size:10px;color:var(--amber);font-weight:700;margin-bottom:5px;letter-spacing:.4px">ADMIN</div>
+      <div id="admin-cards"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ADMIN DASHBOARD ═══ -->
+<div id="s-admin" class="screen">
+  <div class="container">
+    <div class="mitaoe-bar">
+      <svg width="110" height="42" viewBox="0 0 260 72" style="background:#fff;border-radius:7px;padding:3px 6px;flex-shrink:0">
+        <text x="6" y="52" font-family="'Arial Black','Arial',sans-serif" font-size="52" font-weight="900" fill="#172059" letter-spacing="-1">MIT</text>
+        <line x1="96" y1="6" x2="96" y2="66" stroke="#172059" stroke-width="2"/>
+        <text x="108" y="32" font-family="'Arial','Helvetica',sans-serif" font-size="19" font-weight="400" fill="#172059">Academy of</text>
+        <text x="108" y="57" font-family="'Arial','Helvetica',sans-serif" font-size="19" font-weight="400" fill="#172059">Engineering</text>
+      </svg>
+      <div>
+        <div class="mitaoe-name">MITAOE Skillora — Admin Panel</div>
+        <div class="mitaoe-sub">Restricted access · <span id="admin-username"></span></div>
+      </div>
+      <button class="btn btn-ghost" style="margin-left:auto;font-size:12px;padding:6px 12px" onclick="doLogout()">Sign out</button>
+    </div>
+
+    <!-- Restricted notice -->
+    <div style="background:var(--amber-l);border:1px solid rgba(186,117,23,.4);border-radius:var(--radius);padding:10px 14px;margin-bottom:1.25rem;display:flex;align-items:center;gap:10px">
+      <span style="font-size:20px">🔒</span>
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--amber)">Admin — Restricted Access</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:2px">You can manage domains and view session activity. Interview participation is disabled for admin accounts.</div>
+      </div>
+    </div>
+
+    <!-- Stats row -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem">
+      <div class="card" style="text-align:center;padding:1rem">
+        <div style="font-size:28px;font-weight:700;color:var(--purple)" id="adm-stat-sessions">0</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:3px">Total Sessions</div>
+      </div>
+      <div class="card" style="text-align:center;padding:1rem">
+        <div style="font-size:28px;font-weight:700;color:var(--teal)" id="adm-stat-domains">0</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:3px">Domains</div>
+      </div>
+      <div class="card" style="text-align:center;padding:1rem">
+        <div style="font-size:28px;font-weight:700;color:var(--amber)" id="adm-stat-users">0</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:3px">Registered Users</div>
+      </div>
+    </div>
+
+    <!-- Domain manager button -->
+    <div class="card mb2" style="padding:12px 16px">
+      <div class="flex-between">
+        <div>
+          <div style="font-size:14px;font-weight:600">Domain Manager</div>
+          <div style="font-size:12px;color:var(--text2)">Add, edit or remove interview domains and question banks</div>
+        </div>
+        <button class="btn btn-teal" onclick="openDomainMgr()">⚙ Manage domains</button>
+      </div>
+    </div>
+
+    <!-- All users list -->
+    <div class="card mb2">
+      <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:10px">Registered Users</div>
+      <div id="adm-user-list"></div>
+    </div>
+
+    <!-- Recent sessions -->
+    <div class="card mb2">
+      <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:10px">Recent Interview Sessions</div>
+      <div id="adm-session-list">
+        <div style="font-size:12px;color:var(--text3);text-align:center;padding:16px">No sessions recorded yet.</div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -585,6 +671,23 @@
 
 <script>
 // ═══════════════════════════════════════════════════════════
+//  SAMPLE USERS
+// ═══════════════════════════════════════════════════════════
+const USERS = [
+  // ── Students ──────────────────────────────────────────────
+  {name:'Aarav Sharma',    email:'aarav.sharma@mitaoe.ac.in',    pass:'student@123', role:'Student',  year:'TE Computer Engineering'},
+  {name:'Priya Patel',     email:'priya.patel@mitaoe.ac.in',     pass:'student@123', role:'Student',  year:'BE Information Technology'},
+  {name:'Rahul Desai',     email:'rahul.desai@mitaoe.ac.in',     pass:'student@123', role:'Student',  year:'SE Electronics & TC'},
+  {name:'Sneha Kulkarni',  email:'sneha.kulkarni@mitaoe.ac.in',  pass:'student@123', role:'Student',  year:'TE Mechanical Engineering'},
+  {name:'Arjun Mehta',     email:'arjun.mehta@mitaoe.ac.in',     pass:'student@123', role:'Student',  year:'BE Civil Engineering'},
+  // ── Faculty ───────────────────────────────────────────────
+  {name:'Dr. Sunita Joshi',  email:'sunita.joshi@mitaoe.ac.in',  pass:'faculty@123', role:'Faculty',  year:'Dept. of Computer Engineering'},
+  {name:'Prof. Anil Kumar',  email:'anil.kumar@mitaoe.ac.in',    pass:'faculty@123', role:'Faculty',  year:'Dept. of Information Technology'},
+  // ── Admin ─────────────────────────────────────────────────
+  {name:'Admin',             email:'admin@mitaoe.ac.in',         pass:'admin@2024',  role:'Admin',    year:'MIT AoE Administration'},
+];
+
+// ═══════════════════════════════════════════════════════════
 //  QUESTION BANKS
 // ═══════════════════════════════════════════════════════════
 const TEMPLATES = {
@@ -715,20 +818,64 @@ function setAuthTab(t){
   $('auth-btn').textContent=t==='login'?'Sign in →':'Create account →';
   hide('auth-err');
 }
+
+function quickFill(email,pass){
+  $('auth-email').value=email; $('auth-pass').value=pass;
+  setAuthTab('login');
+}
+
+function renderUserCards(){
+  const students=USERS.filter(u=>u.role==='Student');
+  const faculty =USERS.filter(u=>u.role==='Faculty');
+  const admins  =USERS.filter(u=>u.role==='Admin');
+
+  const card=(u,color,badge)=>`
+    <button onclick="quickFill('${u.email}','${u.pass}')"
+      style="text-align:left;padding:7px 9px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;font-family:inherit;transition:all .15s;width:100%"
+      onmouseover="this.style.borderColor='${color}'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="font-size:12px;font-weight:600;color:var(--text)">${u.name}</div>
+      <div style="font-size:10px;color:var(--text3);margin-top:1px">${u.pass}</div>
+    </button>`;
+
+  $('student-cards').innerHTML = students.map(u=>card(u,'var(--purple)','')).join('');
+  $('faculty-cards').innerHTML  = faculty.map(u=>card(u,'var(--teal)','')).join('');
+  $('admin-cards').innerHTML    = admins.map(u=>card(u,'var(--amber)','')).join('');
+}
+
 function doLogin(){
   const email=$('auth-email').value.trim();
   const pass =$('auth-pass').value;
   const name =$('auth-name').value.trim();
+
   if(!email||!pass||(authTab==='register'&&!name)){
     $('auth-err').textContent='Please fill all fields.'; show('auth-err'); return;
   }
   if(!/\S+@\S+\.\S+/.test(email)){
     $('auth-err').textContent='Enter a valid email.'; show('auth-err'); return;
   }
-  S.user={id:uid(),name:name||email.split('@')[0],email,role:authTab==='register'?($('auth-role').value||'Student'):'Student'};
+
+  if(authTab==='login'){
+    // Validate against known users
+    const found=USERS.find(u=>u.email.toLowerCase()===email.toLowerCase()&&u.pass===pass);
+    if(!found){
+      $('auth-err').textContent='Invalid email or password. Use a demo account below.'; show('auth-err'); return;
+    }
+    S.user={id:uid(),name:found.name,email:found.email,role:found.role,year:found.year};
+  } else {
+    // Self-registration (students only)
+    if(!/\S+@\S+\.\S+/.test(email)){
+      $('auth-err').textContent='Enter a valid email.'; show('auth-err'); return;
+    }
+    S.user={id:uid(),name,email,role:$('auth-role').value||'Student',year:''};
+  }
+
   $('auth-btn').textContent='Signing in…';
-  setTimeout(()=>goHome(),600);
+  setTimeout(()=>{
+    if(S.user.role==='Admin') goAdmin();
+    else goHome();
+  },600);
 }
+
 function doLogout(){
   stopCamera('intro'); stopCamera('iv');
   clearInterval(S.timerInterval); clearInterval(S.introInterval);
@@ -743,6 +890,43 @@ async function goHome(){
   $('home-username').textContent=S.user.name;
   $('home-role').textContent=S.user.role;
   renderDomainGrid(); renderHistory(); await checkPerms();
+}
+
+function goAdmin(){
+  setScreen('admin');
+  $('admin-username').textContent=S.user.name;
+
+  // Stats
+  const allHistory=JSON.parse(localStorage.getItem('ph_history')||'[]');
+  $('adm-stat-sessions').textContent=allHistory.length;
+  $('adm-stat-domains').textContent=S.domains.length;
+  $('adm-stat-users').textContent=USERS.length;
+
+  // User list
+  const roleColor={Student:'var(--purple)',Faculty:'var(--teal)',Admin:'var(--amber)'};
+  const roleBg   ={Student:'var(--purple-l)',Faculty:'var(--teal-l)',Admin:'var(--amber-l)'};
+  $('adm-user-list').innerHTML=USERS.map(u=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:5px">
+      <div style="width:34px;height:34px;border-radius:50%;background:${roleBg[u.role]};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:${roleColor[u.role]};flex-shrink:0">
+        ${u.name.split(' ').map(w=>w[0]).slice(0,2).join('')}
+      </div>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:500">${u.name}</div>
+        <div style="font-size:11px;color:var(--text3)">${u.email}</div>
+      </div>
+      <span style="font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;background:${roleBg[u.role]};color:${roleColor[u.role]}">${u.role}</span>
+    </div>`).join('');
+
+  // Session history
+  if(allHistory.length){
+    $('adm-session-list').innerHTML=[...allHistory].reverse().slice(0,10).map(h=>{
+      const c=h.score>=75?'#639922':h.score>=55?'#BA7517':'#D85A30';
+      return`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:5px">
+        <div><div style="font-size:13px;font-weight:500">${h.domain}</div>
+        <div style="font-size:11px;color:var(--text2)">${h.level} · ${h.date}${h.warnings?' · ⚠ '+h.warnings+' warning(s)':''}</div></div>
+        <div style="font-size:18px;font-weight:700;color:${c}">${h.score}</div></div>`;
+    }).join('');
+  }
 }
 async function checkPerms(){
   let cam=false,mic=false;
@@ -1331,6 +1515,7 @@ function addNewDomain(){
 // ═══════════════════════════════════════════════════════════
 window.speechSynthesis?.getVoices();
 window.speechSynthesis?.addEventListener('voiceschanged',()=>{});
+renderUserCards();
 setScreen('auth');
 </script>
 </body>
