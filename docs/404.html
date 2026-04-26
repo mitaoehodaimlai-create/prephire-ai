@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>PrepHire AI — MIT Academy of Engineering</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0f1117;--bg2:#161b27;--bg3:#1e2535;--card:#1a2030;
+    --border:#2a3348;--border2:#334060;
+    --text:#e8edf8;--text2:#8090b8;--text3:#556080;
+    --purple:#7F77DD;--purple-l:#1e1b3a;--purple-d:#a89ff0;
+    --teal:#1D9E75;--teal-l:#0d2420;
+    --coral:#D85A30;--coral-l:#2a1208;
+    --amber:#BA7517;--amber-l:#251a04;
+    --green:#639922;--green-l:#1a2608;
+    --red:#E24B4A;--red-l:#2a0d0d;
+    --blue:#378ADD;--blue-l:#0d1e33;
+    --radius:12px;--radius-sm:8px;--radius-lg:16px;
+  }
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh;line-height:1.5}
+  .screen{display:none;min-height:100vh;padding:1rem}
+  .screen.active{display:block}
+  .container{max-width:680px;margin:0 auto}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:var(--radius);border:none;cursor:pointer;font-size:14px;font-weight:500;transition:all .15s;font-family:inherit}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn-primary{background:var(--purple);color:#fff}
+  .btn-primary:hover:not(:disabled){background:#6a63c4}
+  .btn-teal{background:var(--teal);color:#fff}
+  .btn-teal:hover:not(:disabled){background:#168a64}
+  .btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}
+  .btn-ghost:hover{background:var(--bg3)}
+  .btn-full{width:100%;padding:13px}
+  .input{width:100%;padding:9px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:14px;outline:none;font-family:inherit;transition:border-color .15s}
+  .input:focus{border-color:var(--purple)}
+  .input::placeholder{color:var(--text3)}
+  .textarea{resize:vertical;min-height:80px;line-height:1.6}
+  .label{display:block;font-size:11px;color:var(--text2);margin-bottom:5px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+  .badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600}
+  .badge-purple{background:var(--purple-l);color:var(--purple-d)}
+  .badge-teal{background:var(--teal-l);color:var(--teal)}
+  .badge-amber{background:var(--amber-l);color:var(--amber)}
+  .badge-green{background:var(--green-l);color:var(--green)}
+  .badge-red{background:var(--red-l);color:var(--red)}
+  .flex{display:flex;align-items:center;gap:8px}
+  .flex-between{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mt1{margin-top:.5rem}.mt2{margin-top:1rem}.mt3{margin-top:1.5rem}
+  .mb1{margin-bottom:.5rem}.mb2{margin-bottom:1rem}
+  .text-sm{font-size:13px}.text-xs{font-size:11px}.text-secondary{color:var(--text2)}
+
+  .mitaoe-bar{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:14px;margin-bottom:1.25rem;border-radius:var(--radius-lg)}
+  .mitaoe-name{font-size:13px;font-weight:600;color:var(--text);line-height:1.4}
+  .mitaoe-sub{font-size:10px;color:var(--text2)}
+
+  .tabs{display:flex;background:var(--bg2);border-radius:var(--radius-sm);padding:3px;gap:3px;margin-bottom:1rem}
+  .tab{flex:1;padding:7px;border:none;background:transparent;color:var(--text2);border-radius:6px;cursor:pointer;font-size:13px;font-weight:400;transition:all .15s;font-family:inherit}
+  .tab.active{background:var(--card);color:var(--text);font-weight:600;box-shadow:0 0 0 1px var(--border)}
+
+  .domain-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+  .domain-card{border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 8px;text-align:center;cursor:pointer;transition:all .15s;background:var(--bg3)}
+  .domain-card:hover{border-color:var(--purple);background:var(--purple-l)}
+  .domain-card.selected{border-color:var(--purple);background:var(--purple-l)}
+  .domain-icon{font-size:22px;margin-bottom:6px}
+  .domain-name{font-size:13px;font-weight:500}
+  .domain-desc{font-size:10px;color:var(--text2);margin-top:3px;line-height:1.3}
+
+  .diff-btn{flex:1;padding:9px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--bg3);color:var(--text2);cursor:pointer;font-size:13px;font-weight:400;transition:all .15s;font-family:inherit}
+  .diff-btn.active{border-color:var(--purple);background:var(--purple-l);color:var(--purple-d);font-weight:600}
+
+  .toggle{width:44px;height:24px;border-radius:12px;border:none;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+  .toggle-thumb{position:absolute;top:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
+
+  .chat-area{height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px;scroll-behavior:smooth}
+  .chat-area::-webkit-scrollbar{width:4px}
+  .chat-area::-webkit-scrollbar-track{background:transparent}
+  .chat-area::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+  .bubble{max-width:88%;padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.6}
+  .bubble-ai{background:var(--bg3);border:1px solid var(--border);border-radius:14px 14px 14px 4px;align-self:flex-start}
+  .bubble-user{background:var(--purple);color:#fff;border-radius:14px 14px 4px 14px;align-self:flex-end}
+  .bubble-sys{font-size:11px;color:var(--text2);text-align:center;width:100%}
+  .bubble-label{font-size:10px;color:var(--purple);font-weight:600;margin-bottom:3px}
+  .typing{display:flex;gap:4px;padding:10px 13px;background:var(--bg3);border:1px solid var(--border);border-radius:14px 14px 14px 4px;width:fit-content}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--purple);animation:bounce .9s infinite}
+  .dot:nth-child(2){animation-delay:.2s}
+  .dot:nth-child(3){animation-delay:.4s}
+
+  .timer-ring{position:relative;display:inline-flex;align-items:center;justify-content:center}
+  .timer-text{position:absolute;text-align:center}
+
+  .score-label{font-size:12px;color:var(--text2);margin-top:6px;text-align:center}
+
+  .radar-wrap{display:flex;justify-content:center;margin:8px 0}
+
+  .proctor-panel{display:flex;flex-direction:column;gap:6px}
+  .cam-box{width:180px;height:135px;background:#000;border-radius:10px;overflow:hidden;position:relative;border:1.5px solid var(--border)}
+  .cam-badge{position:absolute;top:5px;display:flex;align-items:center;gap:3px;background:rgba(0,0,0,.7);padding:2px 7px;border-radius:10px;font-size:9px;color:#fff}
+  .cam-badge-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .stat-cell{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:5px 8px}
+  .stat-label{font-size:9px;color:var(--text2)}
+  .stat-val{font-size:15px;font-weight:600;margin-top:1px}
+
+  .mic-btn{width:42px;height:42px;border-radius:50%;border:2px solid var(--purple);background:var(--purple-l);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;transition:all .2s;flex-shrink:0}
+  .mic-btn.listening{border-color:var(--coral);background:var(--coral-l)}
+  .mic-btn.disabled{border-color:var(--border);background:var(--bg3);cursor:not-allowed;opacity:.5}
+  .mic-pulse{position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--coral);animation:pulse 1.2s ease-in-out infinite;pointer-events:none}
+
+  .tip-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .tip-item{display:flex;gap:6px;font-size:12px;color:var(--text2);line-height:1.4}
+  .tip-num{color:var(--purple);font-weight:700;flex-shrink:0}
+
+  .progress-bar{height:4px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}
+  .progress-fill{height:100%;border-radius:4px;transition:width 1s linear}
+
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:1000;padding:16px}
+  .modal{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);width:100%;max-width:540px;max-height:88vh;overflow-y:auto;padding:1.25rem}
+
+  .qmode-btn{flex:1;padding:8px 4px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--bg3);color:var(--text2);cursor:pointer;font-size:11px;font-weight:400;display:flex;flex-direction:column;align-items:center;gap:3px;transition:all .15s;font-family:inherit}
+  .qmode-btn.active{border-color:var(--purple);background:var(--purple-l);color:var(--purple-d);font-weight:600}
+  .qmode-icon{font-size:15px}
+
+  .tpl-btn{padding:7px 8px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--bg3);color:var(--text2);cursor:pointer;font-size:12px;font-weight:400;text-align:left;display:flex;align-items:center;gap:6px;transition:all .15s;font-family:inherit}
+  .tpl-btn.active{border-color:var(--purple);background:var(--purple-l);color:var(--purple-d);font-weight:600}
+
+  .hint-row{display:flex;justify-content:center;gap:16px;margin-top:6px}
+  .hint{font-size:10px;color:var(--text3)}
+
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(1.6)}}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .fadein{animation:fadein .3s ease}
+
+  .score-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .score-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:10px 8px;text-align:center}
+  .score-num{font-size:20px;font-weight:700}
+  .score-name{font-size:10px;color:var(--text2);margin-top:2px}
+
+  .integrity-box{border-radius:var(--radius);padding:10px 14px;display:flex;gap:10px;align-items:center;margin-bottom:12px}
+
+  .feedback-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .feedback-card{border-radius:var(--radius);padding:12px}
+  .feedback-title{font-size:12px;font-weight:600;margin-bottom:8px}
+  .feedback-item{font-size:13px;display:flex;gap:6px;margin-bottom:5px;line-height:1.4}
+
+  @media(max-width:600px){
+    .grid2,.score-row,.feedback-grid,.tip-grid{grid-template-columns:1fr}
+    .cam-box{width:150px;height:115px}
+    .domain-grid{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ AUTH ═══ -->
+<div id="s-auth" class="screen active">
+  <div class="container" style="max-width:420px">
+    <div style="text-align:center;padding:2rem 0 1.5rem">
+      <div style="background:#fff;border-radius:14px;padding:14px 22px;display:inline-block;box-shadow:0 4px 24px rgba(0,0,0,.4);margin-bottom:14px">
+        <svg width="220" height="52" viewBox="0 0 220 52">
+          <rect width="220" height="52" fill="white"/>
+          <text x="8" y="30" font-family="Arial Black,sans-serif" font-size="28" font-weight="900" fill="#1a2a6c">MIT</text>
+          <line x1="68" y1="6" x2="68" y2="46" stroke="#1a2a6c" stroke-width="2"/>
+          <text x="76" y="20" font-family="Arial,sans-serif" font-size="13" font-weight="600" fill="#1a2a6c">Academy of</text>
+          <text x="76" y="36" font-family="Arial,sans-serif" font-size="13" font-weight="600" fill="#1a2a6c">Engineering</text>
+        </svg>
+      </div>
+      <div style="font-size:13px;font-weight:600;color:var(--text)">MIT Academy of Engineering, Alandi, Pune</div>
+      <div style="font-size:11px;color:var(--text2);margin-top:3px">(An Autonomous Institute Affiliated to Savitribai Phule Pune University)</div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+        <div style="font-size:22px;font-weight:700">PrepHire AI</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:3px">Voice · Camera · AI · Analytics</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" onclick="setAuthTab('login')">Sign in</button>
+        <button class="tab" onclick="setAuthTab('register')">Register</button>
+      </div>
+      <div id="register-fields" style="display:none;margin-bottom:10px">
+        <label class="label">Full name</label>
+        <input id="auth-name" class="input" placeholder="Your full name" style="margin-bottom:10px"/>
+      </div>
+      <label class="label">Email</label>
+      <input id="auth-email" class="input" type="email" placeholder="you@mitaoe.ac.in" style="margin-bottom:10px"/>
+      <label class="label">Password</label>
+      <input id="auth-pass" class="input" type="password" placeholder="••••••••" style="margin-bottom:10px" onkeydown="if(event.key==='Enter')doLogin()"/>
+      <div id="register-role" style="display:none;margin-bottom:10px">
+        <label class="label">Role</label>
+        <select id="auth-role" class="input">
+          <option>Student</option><option>Faculty</option><option>Admin</option>
+        </select>
+      </div>
+      <div id="auth-err" style="font-size:12px;color:var(--red);background:var(--red-l);padding:7px 10px;border-radius:8px;margin-bottom:10px;display:none"></div>
+      <button id="auth-btn" class="btn btn-primary btn-full" onclick="doLogin()">Sign in →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HOME ═══ -->
+<div id="s-home" class="screen">
+  <div class="container">
+    <div class="mitaoe-bar">
+      <svg width="90" height="36" viewBox="0 0 220 52" style="background:#fff;border-radius:6px;padding:3px 6px;flex-shrink:0">
+        <text x="5" y="32" font-family="Arial Black,sans-serif" font-size="26" font-weight="900" fill="#1a2a6c">MIT</text>
+        <line x1="66" y1="6" x2="66" y2="46" stroke="#1a2a6c" stroke-width="2"/>
+        <text x="72" y="20" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#1a2a6c">Academy of</text>
+        <text x="72" y="35" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#1a2a6c">Engineering</text>
+      </svg>
+      <div>
+        <div class="mitaoe-name">MIT Academy of Engineering, Alandi, Pune</div>
+        <div class="mitaoe-sub">Autonomous · Savitribai Phule Pune University</div>
+      </div>
+      <button class="btn btn-ghost" style="margin-left:auto;font-size:12px;padding:6px 12px" onclick="doLogout()">Sign out</button>
+    </div>
+
+    <div class="flex-between mb2">
+      <div>
+        <div style="font-size:20px;font-weight:700">PrepHire AI</div>
+        <div style="font-size:13px;color:var(--text2)">Welcome, <span id="home-username" style="color:var(--text)"></span> <span id="home-role" class="badge badge-purple"></span></div>
+      </div>
+    </div>
+
+    <div id="perm-bar" class="card mb2" style="padding:10px 14px">
+      <div class="flex">
+        <span id="perm-cam" style="font-size:11px;display:flex;align-items:center;gap:4px"></span>
+        <span id="perm-mic" style="font-size:11px;display:flex;align-items:center;gap:4px;margin-left:10px"></span>
+        <button id="perm-fix" class="btn" style="margin-left:auto;font-size:11px;padding:3px 10px;background:var(--purple-l);color:var(--purple-d);border:1px solid var(--purple);display:none" onclick="checkPerms()">Fix permissions</button>
+      </div>
+    </div>
+
+    <div class="card mb2">
+      <div class="flex-between mb2">
+        <div style="font-size:13px;font-weight:600;color:var(--text2)">Select domain / course</div>
+        <button class="btn" style="font-size:12px;padding:4px 10px;background:var(--teal-l);color:var(--teal);border:1px solid var(--teal)" onclick="openDomainMgr()">⚙ Manage domains</button>
+      </div>
+      <div class="domain-grid" id="domain-grid"></div>
+    </div>
+
+    <div class="card mb2">
+      <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:10px">Difficulty</div>
+      <div class="flex" style="gap:8px">
+        <button class="diff-btn" onclick="setLevel(this,'Beginner')">Beginner</button>
+        <button class="diff-btn active" onclick="setLevel(this,'Intermediate')">Intermediate</button>
+        <button class="diff-btn" onclick="setLevel(this,'Advanced')">Advanced</button>
+      </div>
+    </div>
+
+    <div class="card mb2" style="padding:10px 16px">
+      <div class="flex-between">
+        <div>
+          <div style="font-size:14px;font-weight:500">AI voice responses</div>
+          <div style="font-size:12px;color:var(--text2)">Questions read aloud</div>
+        </div>
+        <button id="voice-toggle" class="toggle" onclick="toggleVoice()" style="background:var(--purple)">
+          <div class="toggle-thumb" style="left:22px"></div>
+        </button>
+      </div>
+    </div>
+
+    <button id="start-btn" class="btn btn-full" style="font-size:15px;padding:14px;border:none;cursor:not-allowed;background:var(--bg3);color:var(--text3)" onclick="beginIntro()">Select a domain to begin</button>
+
+    <div id="history-section" style="display:none;margin-top:1.5rem">
+      <div style="font-size:13px;color:var(--text2);font-weight:600;margin-bottom:8px">Recent sessions</div>
+      <div id="history-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ INTRO ═══ -->
+<div id="s-intro" class="screen">
+  <div class="container" style="max-width:680px">
+    <div class="flex-between" style="margin-bottom:14px;flex-wrap:wrap;gap:8px">
+      <div>
+        <div style="font-size:15px;font-weight:700">Self Introduction</div>
+        <div style="font-size:12px;color:var(--text2)" id="intro-domain-label"></div>
+      </div>
+      <div class="flex" style="gap:10px">
+        <div class="timer-ring">
+          <svg id="intro-ring-svg" width="90" height="90">
+            <circle cx="45" cy="45" r="38" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/>
+            <circle id="intro-ring-arc" cx="45" cy="45" r="38" fill="none" stroke="#639922" stroke-width="5"
+              stroke-dasharray="238.76 238.76" stroke-linecap="round" transform="rotate(-90 45 45)"
+              style="transition:stroke-dasharray .9s linear,stroke .5s"/>
+          </svg>
+          <div class="timer-text">
+            <div id="intro-timer-disp" style="font-size:18px;font-weight:700;color:#639922;line-height:1">2:00</div>
+            <div style="font-size:9px;color:var(--text2);margin-top:2px">remaining</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost" style="font-size:12px" onclick="skipIntro()">Skip →</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 196px;gap:12px;align-items:start">
+      <div>
+        <div class="card mb2" style="padding:12px 14px">
+          <div style="font-size:12px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px">
+            <span style="font-size:16px">💡</span> Cover these points:
+          </div>
+          <div class="tip-grid">
+            <div class="tip-item"><span class="tip-num">1.</span>Your name & educational background</div>
+            <div class="tip-item"><span class="tip-num">2.</span>Current year / programme at MIT AoE</div>
+            <div class="tip-item"><span class="tip-num">3.</span>Technical skills & tools you know</div>
+            <div class="tip-item"><span class="tip-num">4.</span>Projects or internships you've done</div>
+            <div class="tip-item"><span class="tip-num">5.</span>Why you chose this domain</div>
+            <div class="tip-item"><span class="tip-num">6.</span>Career goal or role you're targeting</div>
+          </div>
+        </div>
+        <div class="card mb2" style="padding:12px 14px">
+          <div class="label">Type or speak your introduction:</div>
+          <textarea id="intro-text" class="input textarea" rows="5"
+            placeholder="Hello, my name is… I am currently in… I have skills in… My recent project was…"
+            oninput="onIntroInput()"></textarea>
+          <div class="flex-between" style="margin-top:10px">
+            <div class="flex">
+              <button id="intro-mic" class="mic-btn" onclick="toggleIntroMic()" title="Speak">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7F77DD" stroke-width="2" stroke-linecap="round">
+                  <rect x="9" y="2" width="6" height="11" rx="3"/>
+                  <path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/>
+                </svg>
+              </button>
+              <span id="intro-wordcount" style="font-size:11px;color:var(--text2)">0 words</span>
+            </div>
+            <button id="intro-submit" class="btn btn-primary" onclick="submitIntro()" disabled
+              style="padding:8px 18px;font-size:13px">Submit & Start Interview →</button>
+          </div>
+        </div>
+        <div class="card" style="padding:8px 14px">
+          <div class="flex-between mb1">
+            <span style="font-size:11px;color:var(--text2)">Time used</span>
+            <span id="intro-time-used" style="font-size:11px;font-weight:600;color:#639922">0s / 120s</span>
+          </div>
+          <div class="progress-bar">
+            <div id="intro-progress" class="progress-fill" style="width:0%;background:#639922"></div>
+          </div>
+        </div>
+      </div>
+      <div class="proctor-panel">
+        <div style="font-size:11px;font-weight:500;color:var(--text2)">Live proctoring</div>
+        <div class="cam-box" id="intro-cam-box">
+          <video id="intro-video" autoplay muted playsinline style="width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none"></video>
+          <div id="intro-cam-msg" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
+            <span style="font-size:22px">📷</span><span style="font-size:9px;color:var(--text2)">Initialising…</span>
+          </div>
+          <div class="cam-badge" style="left:5px" id="intro-face-badge"></div>
+          <div class="cam-badge" style="right:5px">
+            <div class="cam-badge-dot" style="background:#E24B4A;animation:blink 1s infinite"></div>REC
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-cell"><div class="stat-label">Tab switches</div><div class="stat-val" id="intro-tabs" style="color:var(--green)">0</div></div>
+          <div class="stat-cell"><div class="stat-label">Warnings</div><div class="stat-val" id="intro-warns" style="color:var(--green)">0</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ INTERVIEW ═══ -->
+<div id="s-interview" class="screen">
+  <div class="container" style="max-width:680px">
+    <div class="flex-between" style="margin-bottom:12px;flex-wrap:wrap;gap:8px">
+      <div class="flex">
+        <span id="iv-domain-label" style="font-size:13px;font-weight:600;color:var(--purple-d)"></span>
+        <span style="font-size:12px;color:var(--text2)">•</span>
+        <span id="iv-level-label" style="font-size:12px;color:var(--text2)"></span>
+        <span id="iv-speaking" style="font-size:11px;color:var(--teal);background:var(--teal-l);padding:2px 8px;border-radius:10px;display:none;align-items:center;gap:3px">
+          <span style="width:6px;height:6px;border-radius:50%;background:var(--teal);display:inline-block;animation:blink 1s infinite"></span>Speaking…
+        </span>
+      </div>
+      <div class="flex">
+        <span style="font-size:12px;color:var(--text2)">Q <span id="iv-qcount">0</span>/5</span>
+        <span id="iv-timer" style="font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--bg3);min-width:42px;text-align:center;color:var(--green)">1:30</span>
+        <button id="iv-stop-speak" class="btn" style="font-size:11px;padding:3px 8px;background:var(--coral-l);color:var(--coral);border:1px solid var(--coral);display:none" onclick="stopSpeaking()">Stop</button>
+        <button class="btn btn-ghost" style="font-size:12px;padding:4px 10px" onclick="endInterview()">End →</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 196px;gap:12px;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="chat-area" id="chat-area"></div>
+        <div style="display:flex;gap:8px;align-items:flex-end;padding-top:8px;border-top:1px solid var(--border)">
+          <button id="iv-mic" class="mic-btn" onclick="toggleMic()" title="Speak your answer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7F77DD" stroke-width="2" stroke-linecap="round">
+              <rect x="9" y="2" width="6" height="11" rx="3"/>
+              <path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/>
+            </svg>
+          </button>
+          <textarea id="iv-input" class="input textarea" rows="2" placeholder="Type your answer or tap the mic…"
+            style="flex:1;min-height:52px;resize:none"
+            onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAnswer()}"
+            oninput="$('iv-send').disabled=!this.value.trim()"></textarea>
+          <button id="iv-send" class="btn btn-primary" onclick="sendAnswer()" disabled
+            style="height:52px;padding:0 14px;font-size:13px;flex-shrink:0">Send</button>
+        </div>
+        <div class="hint-row">
+          <span class="hint">🎤 Tap mic to speak</span>
+          <span class="hint">⏎ Enter to send</span>
+          <span class="hint">⏱ 90s per question</span>
+        </div>
+      </div>
+      <div class="proctor-panel">
+        <div style="font-size:11px;font-weight:500;color:var(--text2)">Live proctor</div>
+        <div class="cam-box" id="iv-cam-box">
+          <video id="iv-video" autoplay muted playsinline style="width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none"></video>
+          <div id="iv-cam-msg" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
+            <span style="font-size:22px">📷</span><span style="font-size:9px;color:var(--text2)">Initialising…</span>
+          </div>
+          <div class="cam-badge" style="left:5px" id="iv-face-badge"></div>
+          <div class="cam-badge" style="right:5px">
+            <div class="cam-badge-dot" style="background:#E24B4A;animation:blink 1s infinite"></div>REC
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-cell"><div class="stat-label">Tab switches</div><div class="stat-val" id="iv-tabs" style="color:var(--green)">0</div></div>
+          <div class="stat-cell"><div class="stat-label">Warnings</div><div class="stat-val" id="iv-warns" style="color:var(--green)">0</div></div>
+        </div>
+        <div id="iv-warn-log" style="display:none;background:var(--red-l);border:1px solid rgba(226,75,74,.3);border-radius:8px;padding:6px 8px;max-height:60px;overflow-y:auto"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ LOADING ═══ -->
+<div id="s-loading" class="screen">
+  <div class="container" style="text-align:center;padding-top:5rem">
+    <div style="width:60px;height:60px;border-radius:50%;border:4px solid var(--purple-l);border-top:4px solid var(--purple);margin:0 auto 1.5rem;animation:spin 1s linear infinite"></div>
+    <div style="font-size:17px;font-weight:600;margin-bottom:6px">Analysing performance…</div>
+    <div style="font-size:13px;color:var(--text2)">Generating your personalised report</div>
+  </div>
+</div>
+
+<!-- ═══ REPORT ═══ -->
+<div id="s-report" class="screen">
+  <div class="container fadein">
+    <div class="mitaoe-bar mb2">
+      <svg width="90" height="36" viewBox="0 0 220 52" style="background:#fff;border-radius:6px;padding:3px 6px;flex-shrink:0">
+        <text x="5" y="32" font-family="Arial Black,sans-serif" font-size="26" font-weight="900" fill="#1a2a6c">MIT</text>
+        <line x1="66" y1="6" x2="66" y2="46" stroke="#1a2a6c" stroke-width="2"/>
+        <text x="72" y="20" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#1a2a6c">Academy of</text>
+        <text x="72" y="35" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#1a2a6c">Engineering</text>
+      </svg>
+      <div>
+        <div class="mitaoe-name">Interview Report</div>
+        <div class="mitaoe-sub" id="rpt-subtitle"></div>
+      </div>
+      <button class="btn btn-ghost" style="margin-left:auto;font-size:12px;padding:6px 12px" onclick="goHome()">Home</button>
+    </div>
+
+    <div id="rpt-integrity" class="integrity-box mb2"></div>
+
+    <div class="grid2 mb2">
+      <div class="card" style="text-align:center;padding:1.25rem">
+        <svg id="rpt-ring-svg" width="90" height="90" style="margin-bottom:6px">
+          <g id="rpt-ring"></g>
+        </svg>
+        <div style="font-size:13px;color:var(--text2)">Overall score</div>
+      </div>
+      <div class="score-row">
+        <div class="score-box"><div class="score-num" id="rpt-tech" style="color:var(--purple)">0</div><div class="score-name">Technical</div></div>
+        <div class="score-box"><div class="score-num" id="rpt-comm" style="color:var(--teal)">0</div><div class="score-name">Communication</div></div>
+        <div class="score-box"><div class="score-num" id="rpt-conf" style="color:var(--amber)">0</div><div class="score-name">Confidence</div></div>
+        <div class="score-box"><div class="score-num" id="rpt-clar" style="color:var(--coral)">0</div><div class="score-name">Clarity</div></div>
+      </div>
+    </div>
+
+    <div class="card mb2" style="padding:1.25rem">
+      <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:10px">Skills radar</div>
+      <div class="radar-wrap">
+        <svg id="rpt-radar" width="220" height="220"></svg>
+      </div>
+    </div>
+
+    <div class="feedback-grid mb2">
+      <div class="feedback-card" style="background:var(--teal-l);border:1px solid rgba(29,158,117,.2)">
+        <div class="feedback-title" style="color:var(--teal)">Strengths</div>
+        <div id="rpt-strengths"></div>
+      </div>
+      <div class="feedback-card" style="background:var(--amber-l);border:1px solid rgba(186,117,23,.2)">
+        <div class="feedback-title" style="color:var(--amber)">Improve on</div>
+        <div id="rpt-improvements"></div>
+      </div>
+    </div>
+
+    <div class="card mb2" style="background:var(--purple-l);border:1px solid rgba(127,119,221,.25);padding:14px 16px">
+      <div class="flex" style="gap:10px;align-items:flex-start">
+        <span style="font-size:18px;flex-shrink:0">💡</span>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--purple-d);margin-bottom:4px">Pro tip</div>
+          <div id="rpt-tip" style="font-size:13px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q&A Review -->
+    <div class="card mb2">
+      <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:10px">Answer review</div>
+      <div id="rpt-qa-review"></div>
+    </div>
+
+    <button class="btn btn-primary btn-full" style="font-size:15px;padding:14px" onclick="practiceAgain()">Practice again →</button>
+  </div>
+</div>
+
+<!-- ═══ DOMAIN MANAGER MODAL ═══ -->
+<div id="domain-modal" class="modal-bg" style="display:none" onclick="if(event.target===this)closeDomainMgr()">
+  <div class="modal">
+    <div class="flex-between mb2">
+      <div style="font-size:15px;font-weight:700">Domain Manager</div>
+      <button class="btn btn-ghost" style="padding:5px 10px;font-size:12px" onclick="closeDomainMgr()">✕ Close</button>
+    </div>
+    <div class="tabs" id="dom-tabs-row">
+      <button class="tab active" onclick="setDomTab('manage')">Manage</button>
+      <button class="tab" onclick="setDomTab('add')">+ Add domain</button>
+    </div>
+
+    <!-- MANAGE TAB -->
+    <div id="dom-manage">
+      <div id="dom-list"></div>
+    </div>
+
+    <!-- ADD TAB -->
+    <div id="dom-add" style="display:none">
+      <div class="grid2 mb2">
+        <div>
+          <label class="label">Domain name</label>
+          <input id="new-domain-name" class="input" placeholder="e.g. Data Science"/>
+        </div>
+        <div>
+          <label class="label">Emoji icon</label>
+          <input id="new-domain-icon" class="input" placeholder="📊" maxlength="4"/>
+        </div>
+      </div>
+      <div class="mb2">
+        <label class="label">Short description</label>
+        <input id="new-domain-desc" class="input" placeholder="e.g. Statistics, ML basics, EDA"/>
+      </div>
+
+      <!-- Q Mode selector -->
+      <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px">Question source</div>
+      <div class="flex" style="gap:6px;margin-bottom:14px">
+        <button class="qmode-btn active" onclick="setQMode('manual')"><span class="qmode-icon">✏️</span>Manual</button>
+        <button class="qmode-btn" onclick="setQMode('template')"><span class="qmode-icon">📋</span>Template</button>
+        <button class="qmode-btn" onclick="setQMode('bulk')"><span class="qmode-icon">📋</span>Bulk paste</button>
+      </div>
+
+      <!-- Manual -->
+      <div id="qm-manual">
+        <div id="q-rows"></div>
+        <button class="btn btn-ghost" style="width:100%;font-size:12px;margin-top:6px" onclick="addQRow()">+ Add question</button>
+        <div id="q-count-label" style="font-size:11px;color:var(--text2);margin-top:6px"></div>
+      </div>
+
+      <!-- Template -->
+      <div id="qm-template" style="display:none">
+        <div id="tpl-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px"></div>
+        <div id="tpl-preview" style="display:none">
+          <div style="font-size:11px;font-weight:600;color:var(--text2);margin-bottom:6px">Preview questions:</div>
+          <div id="tpl-preview-list" style="display:flex;flex-direction:column;gap:4px;max-height:160px;overflow-y:auto"></div>
+          <button class="btn btn-teal" style="width:100%;margin-top:10px;font-size:12px" onclick="useTemplate()">Use this template →</button>
+        </div>
+      </div>
+
+      <!-- Bulk -->
+      <div id="qm-bulk" style="display:none">
+        <div style="font-size:11px;color:var(--text2);margin-bottom:6px">Paste questions — one per line:</div>
+        <textarea id="bulk-text" class="input textarea" rows="6" placeholder="What is polymorphism?&#10;Explain SOLID principles.&#10;What is dependency injection?" oninput="updateBulkCount()"></textarea>
+        <div id="bulk-count" style="font-size:11px;color:var(--text2);margin-top:5px">0 question(s) detected</div>
+      </div>
+
+      <button class="btn btn-primary btn-full mt2" onclick="addNewDomain()">✓ Save domain</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  QUESTION BANKS
+// ═══════════════════════════════════════════════════════════
+const TEMPLATES = {
+  'Machine Learning':{icon:'🤖',desc:'ML algorithms, models, training',
+    questions:['Explain supervised vs unsupervised learning.','What is overfitting and how do you prevent it?','Describe the bias-variance tradeoff.','How does gradient descent work?','What is cross-validation and why is it important?','Difference between bagging and boosting?','How does a neural network learn weights?','Explain L1 vs L2 regularisation.','When would you use precision over recall?','Explain transfer learning with an example.']},
+  'Database / SQL':{icon:'🗄',desc:'SQL, DBMS, normalisation',
+    questions:['Difference between INNER JOIN and LEFT JOIN?','Explain database normalisation up to 3NF.','What are indexes and when should you use them?','Difference between DELETE, TRUNCATE and DROP?','Explain ACID properties.','What is a stored procedure?','Clustered vs non-clustered index?','What is a deadlock and how do you resolve it?','Difference between WHERE and HAVING?','What is database sharding?']},
+  'Operating Systems':{icon:'💻',desc:'Processes, memory, scheduling',
+    questions:['Difference between process and thread?','Explain paging and segmentation.','What is a deadlock? State four Coffman conditions.','Preemptive vs non-preemptive scheduling?','How does virtual memory work?','What is a semaphore?','What is a context switch?','Describe the producer-consumer problem.','What is thrashing?','Compare CPU scheduling algorithms: FCFS, SJF, Round Robin.']},
+  'Cloud Computing':{icon:'☁',desc:'AWS, Azure, GCP, DevOps',
+    questions:['Difference between IaaS, PaaS and SaaS?','Explain auto-scaling.','What is a CDN and why is it used?','How does load balancing work?','What is serverless computing?','Horizontal vs vertical scaling?','What is a VPC?','Describe the CAP theorem.','Docker containers vs Virtual Machines?','Explain CI/CD pipelines.']},
+  'React / Frontend':{icon:'⚛',desc:'React, JS, CSS, web',
+    questions:['What is the virtual DOM?','Difference between useState and useReducer?','Explain useEffect with an example.','How does React reconciliation work?','Controlled vs uncontrolled components?','Explain prop drilling and how to avoid it.','When to use React.memo?','useMemo vs useCallback — when to use each?','What are React keys and why are they needed?','Explain lazy loading in React.']},
+  'Data Structures':{icon:'📊',desc:'Arrays, trees, graphs, algorithms',
+    questions:['Time complexity of quicksort — best and worst case?','Difference between stack and queue?','How does a hash map handle collisions?','What is a binary search tree?','BFS vs DFS — when to use each?','What is dynamic programming?','How does a heap work?','Linked list vs array — trade-offs?','Explain the two-pointer technique.','Memoisation vs tabulation in DP?']},
+  'Python':{icon:'🐍',desc:'Python language, OOP, libraries',
+    questions:['Difference between list and tuple?','Explain decorators with an example.','What are generators in Python?','What is the GIL in Python?','List comprehensions vs generator expressions?','__str__ vs __repr__?','How does Python manage memory?','What are *args and **kwargs?','Deep copy vs shallow copy?','What is monkey patching?']},
+  'Cybersecurity':{icon:'🔒',desc:'Security, threats, defence',
+    questions:['Symmetric vs asymmetric encryption?','Explain SQL injection and how to prevent it.','What is a man-in-the-middle attack?','Describe OWASP top 10.','Authentication vs authorisation?','What is a buffer overflow?','What is XSS and how to mitigate it?','How does a VPN secure communication?','Explain Public Key Infrastructure (PKI).','What is two-factor authentication?']},
+  'Soft Skills / HR':{icon:'🤝',desc:'Behavioral, leadership, teamwork',
+    questions:['Tell me about a time you resolved a conflict.','Describe a time you met a very tight deadline.','How do you prioritise tasks when everything is urgent?','Give an example of showing leadership.','Describe a failure and what you learned.','How do you handle constructive criticism?','Tell me about adapting to a major change.','How do you collaborate with people who have different working styles?','Describe a time you went above and beyond.','Where do you see yourself in 5 years?']},
+};
+
+// ═══════════════════════════════════════════════════════════
+//  FEEDBACK BANKS  (rule-based, no API)
+// ═══════════════════════════════════════════════════════════
+const MICRO_FEEDBACK = [
+  'Good attempt! Let\'s move forward.',
+  'Interesting perspective. Here\'s the next question.',
+  'Thank you for sharing that. Moving on.',
+  'Nice, that shows some solid thinking. Next question:',
+  'Good. Let\'s continue.',
+  'That covers the key idea. Next:',
+  'Appreciate the detail. Let\'s keep going.',
+];
+
+const STRENGTHS_BANK = {
+  high:['Strong grasp of core concepts','Well-structured and articulate answers','Confident and clear communication','Good use of examples to illustrate points','Demonstrates depth of knowledge','Thorough and complete responses'],
+  mid:['Shows foundational understanding','Willing to engage with difficult questions','Logical approach to problems','Some good real-world connections','Clear communication style','Consistent effort throughout'],
+  low:['Shows effort and willingness to learn','Attempted all questions','Some foundational awareness present','Good listening and engagement','Open to feedback and growth'],
+};
+const IMPROVEMENTS_BANK = {
+  high:['Could provide even more real-world examples','Minor gaps in edge-case knowledge','Can improve conciseness in longer answers'],
+  mid:['Deepen knowledge of advanced concepts','Use the STAR method for behavioural questions','Add more specific technical examples','Work on explaining concepts step by step','Build confidence with mock practice'],
+  low:['Revise core fundamentals of the domain','Practice structured answer frameworks','Build confidence through regular mock interviews','Study domain-specific terminology','Work on elaborating answers beyond one-liners'],
+};
+const TIPS_BANK = {
+  'Technical':'Use the STAR method (Situation → Task → Action → Result) when answering problem-solving questions.',
+  'HR':'Prepare 3–5 strong stories from your experience that can answer most behavioural questions.',
+  'Aptitude':'Practice mental math shortcuts and time management — aim to solve each question in under 2 minutes.',
+  'Machine Learning':'Be ready to explain trade-offs: bias/variance, precision/recall, model complexity vs accuracy.',
+  'Database / SQL':'Practise writing JOIN and GROUP BY queries on paper — interviewers often ask live SQL problems.',
+  'Operating Systems':'Draw diagrams for memory models and scheduling algorithms — visualising helps in explanations.',
+  'Cloud Computing':'Tie every answer to real use cases (e.g., Netflix auto-scaling, Uber surge routing).',
+  'React / Frontend':'Build small demo projects that exercise hooks, routing, and state management before interviews.',
+  'Data Structures':'Practice LeetCode problems daily — even 20 minutes a day improves pattern recognition significantly.',
+  'Python':'Know the standard library well — interviewers love asking about itertools, collections, functools.',
+  'Cybersecurity':'Stay current with recent CVEs and breach case studies — they come up in senior-level interviews.',
+  'Soft Skills / HR':'Record yourself answering questions and watch the playback — great for self-coaching on clarity.',
+};
+
+// ═══════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════
+const S = {
+  user: null,
+  domains: JSON.parse(localStorage.getItem('ph_domains') || 'null') || defaultDomains(),
+  selectedDomain: null,
+  level: 'Intermediate',
+  voiceEnabled: true,
+  messages: [],
+  sessionData: [],
+  qCount: 0,
+  qList: [],        // 5 questions picked for this session
+  timer: 90,
+  timerInterval: null,
+  introTimer: 120,
+  introInterval: null,
+  procWarnings: [],
+  tabSwitches: 0,
+  history: JSON.parse(localStorage.getItem('ph_history') || '[]'),
+  introText: '',
+  // domain manager
+  domTab: 'manage',
+  qMode: 'manual',
+  selectedTemplate: null,
+  pendingManualQs: [''],
+};
+
+function defaultDomains(){
+  return [
+    {id:'technical',label:'Technical',icon:'⚙',desc:'DSA, System Design, Coding',
+     questions:['Explain time complexity of binary search.','What is a RESTful API and its key principles?','Describe your approach to debugging a complex production issue.','What is the difference between a stack and a queue?','Explain Object-Oriented Programming principles.']},
+    {id:'hr',label:'HR',icon:'👤',desc:'Behavioral, Soft Skills',
+     questions:['Tell me about yourself.','Describe a challenge you overcame at work or college.','Where do you see yourself in 5 years?','How do you handle pressure and tight deadlines?','Describe a time you worked in a team and resolved a conflict.']},
+    {id:'aptitude',label:'Aptitude',icon:'🧮',desc:'Quantitative, Logical',
+     questions:['If a train travels 60 km in 45 minutes, what is its speed in km/h?','Find the odd one out: 2, 3, 5, 7, 9, 11. Explain your reasoning.','A pipe fills a tank in 6 hours. How long to fill 3/4 of the tank?','What comes next in the series: 1, 4, 9, 16, 25, …?','A shop offers 20% discount on a ₹500 item. What is the final price?']},
+  ];
+}
+
+// ═══════════════════════════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════════════════════════
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const $ = id => document.getElementById(id);
+const show = id => $(id) && ($(id).style.display='block');
+const hide = id => $(id) && ($(id).style.display='none');
+const rnd = arr => arr[Math.floor(Math.random()*arr.length)];
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-.5); }
+
+function setScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $('s-'+name).classList.add('active');
+}
+function dot(color){ return `<span style="width:7px;height:7px;border-radius:50%;background:${color};display:inline-block"></span>`; }
+
+// ═══════════════════════════════════════════════════════════
+//  AUTH
+// ═══════════════════════════════════════════════════════════
+let authTab='login';
+function setAuthTab(t){
+  authTab=t;
+  document.querySelectorAll('.tabs button').forEach((b,i)=>{
+    b.classList.toggle('active',(i===0&&t==='login')||(i===1&&t==='register'));
+  });
+  $('register-fields').style.display=t==='register'?'block':'none';
+  $('register-role').style.display  =t==='register'?'block':'none';
+  $('auth-btn').textContent=t==='login'?'Sign in →':'Create account →';
+  hide('auth-err');
+}
+function doLogin(){
+  const email=$('auth-email').value.trim();
+  const pass =$('auth-pass').value;
+  const name =$('auth-name').value.trim();
+  if(!email||!pass||(authTab==='register'&&!name)){
+    $('auth-err').textContent='Please fill all fields.'; show('auth-err'); return;
+  }
+  if(!/\S+@\S+\.\S+/.test(email)){
+    $('auth-err').textContent='Enter a valid email.'; show('auth-err'); return;
+  }
+  S.user={id:uid(),name:name||email.split('@')[0],email,role:authTab==='register'?($('auth-role').value||'Student'):'Student'};
+  $('auth-btn').textContent='Signing in…';
+  setTimeout(()=>goHome(),600);
+}
+function doLogout(){
+  stopCamera('intro'); stopCamera('iv');
+  clearInterval(S.timerInterval); clearInterval(S.introInterval);
+  stopSpeaking(); S.user=null; setScreen('auth');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  HOME
+// ═══════════════════════════════════════════════════════════
+async function goHome(){
+  setScreen('home');
+  $('home-username').textContent=S.user.name;
+  $('home-role').textContent=S.user.role;
+  renderDomainGrid(); renderHistory(); await checkPerms();
+}
+async function checkPerms(){
+  let cam=false,mic=false;
+  try{const s=await navigator.mediaDevices.getUserMedia({video:true,audio:false});s.getTracks().forEach(t=>t.stop());cam=true;}catch{}
+  try{const s=await navigator.mediaDevices.getUserMedia({video:false,audio:true});s.getTracks().forEach(t=>t.stop());mic=true;}catch{}
+  $('perm-cam').innerHTML=dot(cam?'#639922':'#E24B4A')+(cam?' Camera ready':' Camera blocked');
+  $('perm-mic').innerHTML=dot(mic?'#639922':'#E24B4A')+(mic?' Mic ready':' Mic blocked');
+  $('perm-fix').style.display=(!cam||!mic)?'inline-flex':'none';
+}
+function renderDomainGrid(){
+  const g=$('domain-grid'); g.innerHTML='';
+  S.domains.forEach(d=>{
+    const el=document.createElement('div');
+    el.className='domain-card'+(S.selectedDomain===d.id?' selected':'');
+    el.innerHTML=`<div class="domain-icon">${d.icon}</div><div class="domain-name">${d.label}</div><div class="domain-desc">${d.desc}</div>`;
+    el.onclick=()=>selectDomain(d.id);
+    g.appendChild(el);
+  });
+}
+function selectDomain(id){
+  S.selectedDomain=id; renderDomainGrid();
+  const d=S.domains.find(x=>x.id===id);
+  const btn=$('start-btn');
+  btn.textContent=`Start Interview — ${d.label}`;
+  btn.style.background='#7F77DD'; btn.style.color='#fff'; btn.style.cursor='pointer';
+}
+function setLevel(btn,lvl){
+  S.level=lvl;
+  document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function toggleVoice(){
+  S.voiceEnabled=!S.voiceEnabled;
+  const t=$('voice-toggle'),thumb=t.querySelector('.toggle-thumb');
+  t.style.background=S.voiceEnabled?'#7F77DD':'var(--bg3)';
+  thumb.style.left=S.voiceEnabled?'22px':'2px';
+}
+function renderHistory(){
+  const sec=$('history-section');
+  if(!S.history.length){sec.style.display='none';return;}
+  sec.style.display='block';
+  const list=$('history-list'); list.innerHTML='';
+  [...S.history].reverse().slice(0,4).forEach(h=>{
+    const c=h.score>=75?'#639922':h.score>=55?'#BA7517':'#D85A30';
+    list.innerHTML+=`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:6px">
+      <div><div style="font-size:13px;font-weight:500">${h.domain}</div><div style="font-size:11px;color:var(--text2)">${h.level} · ${h.date}</div></div>
+      <div style="font-size:18px;font-weight:700;color:${c}">${h.score}</div></div>`;
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+//  INTRO (2-min self-introduction)
+// ═══════════════════════════════════════════════════════════
+function beginIntro(){
+  if(!S.selectedDomain) return;
+  const d=S.domains.find(x=>x.id===S.selectedDomain);
+  S.procWarnings=[]; S.tabSwitches=0;
+  $('intro-domain-label').textContent=`${d.icon} ${d.label} · ${S.level}`;
+  $('intro-text').value=''; $('intro-wordcount').textContent='0 words';
+  $('intro-submit').disabled=true;
+  $('intro-tabs').textContent='0'; $('intro-warns').textContent='0';
+  S.introTimer=120; updateIntroTimerUI();
+  setScreen('intro'); startCamera('intro'); startIntroTimer();
+}
+function startIntroTimer(){
+  clearInterval(S.introInterval);
+  S.introInterval=setInterval(()=>{
+    S.introTimer--;
+    updateIntroTimerUI();
+    if(S.introTimer<=0){ clearInterval(S.introInterval); submitIntro(); }
+  },1000);
+}
+function updateIntroTimerUI(){
+  const t=S.introTimer, tot=120;
+  const mm=Math.floor(t/60), ss=String(t%60).padStart(2,'0');
+  const frac=t/tot, circ=238.76;
+  const color=t>60?'#639922':t>30?'#BA7517':'#D85A30';
+  $('intro-timer-disp').textContent=`${mm}:${ss}`;
+  $('intro-timer-disp').style.color=color;
+  $('intro-ring-arc').style.strokeDasharray=`${frac*circ} ${circ}`;
+  $('intro-ring-arc').style.stroke=color;
+  const used=tot-t;
+  $('intro-time-used').textContent=`${used}s / 120s`;
+  $('intro-time-used').style.color=color;
+  $('intro-progress').style.width=`${(used/tot)*100}%`;
+  $('intro-progress').style.background=color;
+}
+function onIntroInput(){
+  const w=$('intro-text').value.trim().split(/\s+/).filter(Boolean).length;
+  $('intro-wordcount').textContent=`${w} word${w!==1?'s':''}`;
+  $('intro-submit').disabled=w<5;
+}
+function skipIntro(){
+  clearInterval(S.introInterval); stopCamera('intro'); stopMicIntro();
+  startActualInterview('');
+}
+function submitIntro(){
+  clearInterval(S.introInterval); stopCamera('intro'); stopMicIntro();
+  const text=$('intro-text').value.trim();
+  startActualInterview(text);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  INTERVIEW  (fully offline — no API)
+// ═══════════════════════════════════════════════════════════
+function pickQuestions(domain){
+  const q=domain.questions||[];
+  if(q.length<=5) return [...q];
+  return shuffle(q).slice(0,5);
+}
+
+function openingMessage(domain, level, introText){
+  const greets=[
+    `Welcome! Let's begin your ${domain.label} interview at ${level} level.`,
+    `Great to have you here! Starting your ${domain.label} session — ${level} difficulty.`,
+    `Hello and welcome! We'll go through 5 questions on ${domain.label} today.`,
+  ];
+  const intro = introText
+    ? `Thanks for the introduction — it sounds like you have a solid background.`
+    : `Let's dive right in.`;
+  return `${rnd(greets)} ${intro}\n\n**Question 1:** ${S.qList[0]}`;
+}
+
+function nextQuestionMessage(qIdx, answerText){
+  const wc = answerText.trim().split(/\s+/).filter(Boolean).length;
+  let fb;
+  if(answerText==='[Time expired]') fb="Time's up on that one — happens to the best of us!";
+  else if(wc < 10) fb = rnd(['Try to elaborate a bit more next time.','A little brief — can you expand further?','Good start, but aim for more depth.']);
+  else if(wc > 80) fb = rnd(['Great detail! Be mindful of conciseness in real interviews.','Thorough answer — keep practising concise delivery too.','Impressive depth!']);
+  else fb = rnd(MICRO_FEEDBACK);
+
+  return `${fb}\n\n**Question ${qIdx+1}:** ${S.qList[qIdx]}`;
+}
+
+function wrapUpMessage(){
+  return `Great effort! That\'s all 5 questions. Your session is now complete — your performance report is being generated.`;
+}
+
+function startActualInterview(introText){
+  S.messages=[]; S.sessionData=[]; S.qCount=0; S.introText=introText;
+  const d=S.domains.find(x=>x.id===S.selectedDomain);
+  S.qList=pickQuestions(d);
+  $('iv-domain-label').textContent=`${d.icon} ${d.label}`;
+  $('iv-level-label').textContent=S.level;
+  $('iv-qcount').textContent='0';
+  $('chat-area').innerHTML=''; $('iv-input').value=''; $('iv-send').disabled=true;
+  $('iv-tabs').textContent='0'; $('iv-warns').textContent='0';
+  setScreen('interview'); startCamera('iv');
+  showTyping();
+  setTimeout(()=>{
+    hideTyping();
+    const msg=openingMessage(d, S.level, introText);
+    addBubble('ai', msg);
+    S.messages.push({role:'ai',text:msg});
+    S.qCount=1; $('iv-qcount').textContent='1';
+    startTimer(90); speak(S.qList[0]);
+  }, 900);
+}
+
+function sendAnswer(){
+  const txt=$('iv-input').value.trim(); if(!txt) return;
+  stopTimer(); stopSpeaking(); stopMicIntro && stopMicIntro(); stopMic();
+  $('iv-input').value=''; $('iv-send').disabled=true;
+  addBubble('user',txt);
+  S.messages.push({role:'user',text:txt});
+  S.sessionData.push({q:S.qList[S.qCount-1], a:txt});
+  if(S.qCount>=5){ generateReport(); return; }
+  showTyping();
+  setTimeout(()=>{
+    hideTyping();
+    const reply=nextQuestionMessage(S.qCount, txt);
+    addBubble('ai',reply);
+    S.messages.push({role:'ai',text:reply});
+    S.qCount++; $('iv-qcount').textContent=S.qCount;
+    startTimer(90); speak(S.qList[S.qCount-1]);
+  }, 700);
+}
+
+function endInterview(){
+  stopTimer(); stopCamera('iv'); stopSpeaking(); stopMic();
+  // Fill remaining with empty
+  while(S.sessionData.length<S.qCount){
+    S.sessionData.push({q:S.qList[S.sessionData.length]||'', a:'[Skipped]'});
+  }
+  generateReport();
+}
+
+// ═══════════════════════════════════════════════════════════
+//  TIMER
+// ═══════════════════════════════════════════════════════════
+function startTimer(secs){
+  S.timer=secs; clearInterval(S.timerInterval); updateTimerUI();
+  S.timerInterval=setInterval(()=>{ S.timer--; updateTimerUI(); if(S.timer<=0){clearInterval(S.timerInterval);timeUp();} },1000);
+}
+function stopTimer(){ clearInterval(S.timerInterval); }
+function updateTimerUI(){
+  const t=S.timer, color=t>60?'#639922':t>30?'#BA7517':'#D85A30';
+  $('iv-timer').textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+  $('iv-timer').style.color=color;
+  $('iv-timer').style.background=t<=30?'var(--coral-l)':'var(--bg3)';
+}
+function timeUp(){
+  addBubble('sys',"⏱ Time's up! Moving to next question.");
+  S.sessionData.push({q:S.qList[S.qCount-1]||'', a:'[Time expired]'});
+  if(S.qCount>=5){ generateReport(); return; }
+  showTyping();
+  setTimeout(()=>{
+    hideTyping();
+    const reply=nextQuestionMessage(S.qCount,'[Time expired]');
+    addBubble('ai',reply);
+    S.messages.push({role:'ai',text:reply});
+    S.qCount++; $('iv-qcount').textContent=S.qCount;
+    startTimer(90); speak(S.qList[S.qCount-1]);
+  },700);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  CHAT BUBBLES
+// ═══════════════════════════════════════════════════════════
+function addBubble(role,text){
+  const area=$('chat-area'); const el=document.createElement('div');
+  el.style.display='flex';
+  el.style.justifyContent=role==='user'?'flex-end':'flex-start';
+  // convert **bold**
+  const html=text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+  el.innerHTML=role==='sys'
+    ?`<div class="bubble bubble-sys">${html}</div>`
+    :`<div class="bubble bubble-${role}">${role==='ai'?'<div class="bubble-label">PrepHire AI</div>':''}${html}</div>`;
+  area.appendChild(el); area.scrollTop=area.scrollHeight;
+}
+let typingEl=null;
+function showTyping(){ typingEl=document.createElement('div'); typingEl.className='typing'; typingEl.innerHTML='<div class="dot"></div><div class="dot"></div><div class="dot"></div>'; $('chat-area').appendChild(typingEl); $('chat-area').scrollTop=$('chat-area').scrollHeight; }
+function hideTyping(){ if(typingEl){typingEl.remove();typingEl=null;} }
+
+// ═══════════════════════════════════════════════════════════
+//  REPORT  (rule-based scoring — no API needed)
+// ═══════════════════════════════════════════════════════════
+function scoreAnswers(data, domainId){
+  // Domain keywords for technical matching
+  const DOMAIN_KEYWORDS = {
+    technical:['algorithm','complexity','oop','class','object','function','debug','api','rest','database','array','recursion','loop','stack','queue','tree'],
+    hr:['team','challenge','goal','leadership','collaborate','communication','resolve','deadline','responsibility','achievement','project','learn'],
+    aptitude:['speed','distance','time','ratio','percentage','probability','sequence','series','formula','calculate','logic','answer'],
+    default:['explain','define','describe','example','use','important','because','work','difference','similar','advantage','disadvantage'],
+  };
+  const kw = DOMAIN_KEYWORDS[domainId] || DOMAIN_KEYWORDS.default;
+
+  let scores = data.map(({q,a})=>{
+    if(a==='[Time expired]'||a==='[Skipped]') return{tech:25,comm:25,conf:25,clar:25,rel:25};
+    const words=a.trim().split(/\s+/).filter(Boolean);
+    const wc=words.length;
+    const sentences=a.split(/[.!?]+/).filter(s=>s.trim()).length||1;
+    const avgWPS=wc/sentences;
+    const lower=a.toLowerCase();
+
+    // Technical/relevance: keyword hits
+    const hits=kw.filter(k=>lower.includes(k)).length;
+    const tech=Math.min(100,40+(hits/kw.length)*60);
+    const rel =Math.min(100,35+(hits/kw.length)*65);
+
+    // Communication: word count (sweet spot 30-100)
+    const comm=wc<10?30:wc<25?50:wc<40?65:wc<80?85:wc<120?90:75;
+
+    // Confidence: no hedging
+    const hedges=['i don\'t know','not sure','i think maybe','i guess','i\'m not certain','i have no idea'].filter(h=>lower.includes(h)).length;
+    const conf=Math.max(20,90-(hedges*20));
+
+    // Clarity: avg words per sentence 8-20 is ideal
+    const clar=avgWPS<4?45:avgWPS<8?60:avgWPS<20?88:avgWPS<30?70:50;
+
+    return{tech:Math.round(tech),comm:Math.round(comm),conf:Math.round(conf),clar:Math.round(clar),rel:Math.round(rel)};
+  });
+
+  // Level modifier
+  const lvlBonus={'Beginner':5,'Intermediate':0,'Advanced':-5}[S.level]||0;
+
+  const avg=(key)=>Math.min(99,Math.max(20,Math.round(scores.reduce((s,x)=>s+x[key],0)/scores.length)+lvlBonus));
+  const technical    =avg('tech');
+  const communication=avg('comm');
+  const confidence   =avg('conf');
+  const clarity      =avg('clar');
+  const relevance    =avg('rel');
+  const overall=Math.round((technical+communication+confidence+clarity+relevance)/5);
+
+  return{overall,technical,communication,confidence,clarity,relevance};
+}
+
+function generateReport(){
+  stopTimer(); stopCamera('iv'); stopSpeaking(); stopMic();
+  setScreen('loading');
+  const d=S.domains.find(x=>x.id===S.selectedDomain);
+  const wc=S.procWarnings.length;
+
+  // Ensure sessionData has entries for all asked questions
+  while(S.sessionData.length<S.qList.length && S.sessionData.length<5){
+    const qi=S.sessionData.length;
+    S.sessionData.push({q:S.qList[qi]||'', a:'[Skipped]'});
+  }
+
+  setTimeout(()=>{
+    const sc=scoreAnswers(S.sessionData, S.selectedDomain);
+    const tier=sc.overall>=75?'high':sc.overall>=55?'mid':'low';
+    const strBank=STRENGTHS_BANK[tier]; const impBank=IMPROVEMENTS_BANK[tier];
+    const strengths=shuffle(strBank).slice(0,3);
+    const improvements=shuffle(impBank).slice(0,3);
+    const tip=TIPS_BANK[d.label]||TIPS_BANK['Technical'];
+    const procNote=wc===0?'No proctoring issues detected.':wc<=2?`${wc} minor flag(s) noted.`:`${wc} warning(s) recorded during session.`;
+
+    const r={...sc, warnCount:wc, strengths, improvements, tip, proctoringNote:procNote};
+    S.history.push({domain:d.label,level:S.level,score:r.overall,date:new Date().toLocaleDateString(),warnings:wc});
+    localStorage.setItem('ph_history',JSON.stringify(S.history));
+    showReport(r,d);
+  },1800); // slight delay so loading screen is visible
+}
+
+function showReport(r,d){
+  setScreen('report');
+  $('rpt-subtitle').textContent=`${d.label} · ${S.level} · ${S.user.name}`;
+
+  // Integrity badge
+  const ic=r.warnCount===0?'#639922':r.warnCount<=2?'#BA7517':'#E24B4A';
+  const ib=r.warnCount===0?'var(--green-l)':r.warnCount<=2?'var(--amber-l)':'var(--red-l)';
+  const ii=r.warnCount===0?'✅':r.warnCount<=2?'⚠️':'🚨';
+  const is=r.warnCount===0?'Clean':r.warnCount<=2?'Minor flags':'Multiple flags';
+  $('rpt-integrity').style.background=ib;
+  $('rpt-integrity').style.border=`1px solid ${ic}44`;
+  $('rpt-integrity').innerHTML=`<span style="font-size:20px">${ii}</span>
+    <div><div style="font-size:13px;font-weight:600;color:${ic}">Integrity: ${is}</div>
+    <div style="font-size:12px;color:var(--text2);margin-top:2px">${r.proctoringNote} (${r.warnCount} warning${r.warnCount!==1?'s':''})</div></div>`;
+
+  // Score ring
+  const sc=r.overall>=75?'#1D9E75':r.overall>=55?'#BA7517':'#D85A30';
+  const rv=37,rc=2*Math.PI*rv,rd=(r.overall/100)*rc;
+  $('rpt-ring').innerHTML=`
+    <circle cx="45" cy="45" r="${rv}" fill="none" stroke="#2a3348" stroke-width="6"/>
+    <circle cx="45" cy="45" r="${rv}" fill="none" stroke="${sc}" stroke-width="6"
+      stroke-dasharray="${rd} ${rc}" stroke-linecap="round" transform="rotate(-90 45 45)"/>
+    <text x="45" y="50" text-anchor="middle" font-size="18" font-weight="700" fill="${sc}">${r.overall}</text>`;
+
+  $('rpt-tech').textContent=r.technical;
+  $('rpt-comm').textContent=r.communication;
+  $('rpt-conf').textContent=r.confidence;
+  $('rpt-clar').textContent=r.clarity;
+
+  drawRadar({Technical:r.technical,Communication:r.communication,Confidence:r.confidence,Clarity:r.clarity,Relevance:r.relevance});
+
+  $('rpt-strengths').innerHTML=r.strengths.map(s=>`<div class="feedback-item"><span style="color:var(--teal)">✓</span>${s}</div>`).join('');
+  $('rpt-improvements').innerHTML=r.improvements.map(s=>`<div class="feedback-item"><span style="color:var(--amber)">↑</span>${s}</div>`).join('');
+  $('rpt-tip').textContent=r.tip;
+
+  // Q&A review
+  $('rpt-qa-review').innerHTML=S.sessionData.map((x,i)=>`
+    <div style="margin-bottom:12px;padding:10px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius)">
+      <div style="font-size:11px;font-weight:700;color:var(--purple-d);margin-bottom:4px">Q${i+1}: ${x.q}</div>
+      <div style="font-size:12px;color:${x.a.startsWith('[')?'var(--text3)':'var(--text2)'}">${x.a}</div>
+    </div>`).join('');
+}
+
+function drawRadar(scores){
+  const keys=Object.keys(scores),n=keys.length;
+  const cx=110,cy=110,r=80;
+  const pts=keys.map((k,i)=>{
+    const a=(i/n)*2*Math.PI-Math.PI/2,v=scores[k]/100;
+    return{x:cx+r*v*Math.cos(a),y:cy+r*v*Math.sin(a),lx:cx+(r+22)*Math.cos(a),ly:cy+(r+22)*Math.sin(a),label:k};
+  });
+  const gp=f=>keys.map((_,i)=>{const a=(i/n)*2*Math.PI-Math.PI/2;return`${cx+r*f*Math.cos(a)},${cy+r*f*Math.sin(a)}`;}).join(' ');
+  $('rpt-radar').innerHTML=[.25,.5,.75,1].map(f=>`<polygon points="${gp(f)}" fill="none" stroke="var(--border)" stroke-width="0.5"/>`).join('')
+    +pts.map((_,i)=>{const a=(i/n)*2*Math.PI-Math.PI/2;return`<line x1="${cx}" y1="${cy}" x2="${cx+r*Math.cos(a)}" y2="${cy+r*Math.sin(a)}" stroke="var(--border)" stroke-width="0.5"/>`;}).join('')
+    +`<polygon points="${pts.map(p=>`${p.x},${p.y}`).join(' ')}" fill="rgba(127,119,221,.15)" stroke="#7F77DD" stroke-width="2"/>`
+    +pts.map(p=>`<text x="${p.lx}" y="${p.ly+4}" text-anchor="middle" font-size="10" fill="#a89ff0" font-weight="500">${p.label}</text>`).join('');
+}
+
+function goHome(){ stopSpeaking(); setScreen('home'); renderHistory(); }
+function practiceAgain(){ stopSpeaking(); beginIntro(); }
+
+// ═══════════════════════════════════════════════════════════
+//  SPEECH SYNTHESIS
+// ═══════════════════════════════════════════════════════════
+function speak(text){
+  if(!S.voiceEnabled||!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utt=new SpeechSynthesisUtterance(text.replace(/[*_~`#]/g,'').replace(/<[^>]+>/g,'').substring(0,500));
+  utt.rate=0.92; utt.pitch=1.0;
+  const voices=window.speechSynthesis.getVoices();
+  const v=voices.find(v=>v.name.includes('Google US English')||v.name.includes('Samantha')||(v.lang==='en-US'&&v.localService));
+  if(v) utt.voice=v;
+  utt.onstart=()=>{ show('iv-speaking'); show('iv-stop-speak'); };
+  utt.onend=utt.onerror=()=>{ hide('iv-speaking'); hide('iv-stop-speak'); };
+  window.speechSynthesis.speak(utt);
+}
+function stopSpeaking(){ window.speechSynthesis?.cancel(); hide('iv-speaking'); hide('iv-stop-speak'); }
+
+// ═══════════════════════════════════════════════════════════
+//  SPEECH RECOGNITION
+// ═══════════════════════════════════════════════════════════
+let introMicActive=false;
+function toggleIntroMic(){
+  if(introMicActive){stopMicIntro();return;}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR) return;
+  const rec=new SR(); rec.lang='en-US'; rec.continuous=false; rec.interimResults=false;
+  rec.onstart=()=>{introMicActive=true;$('intro-mic').classList.add('listening');};
+  rec.onresult=e=>{
+    const t=Array.from(e.results).map(r=>r[0].transcript).join(' ').trim();
+    if(t){const cur=$('intro-text').value;$('intro-text').value=(cur?(cur+' '):'')+t;onIntroInput();}
+  };
+  rec.onend=rec.onerror=()=>{introMicActive=false;$('intro-mic').classList.remove('listening');};
+  rec.start(); S.introRec=rec;
+}
+function stopMicIntro(){ S.introRec?.stop(); introMicActive=false; $('intro-mic')?.classList.remove('listening'); }
+
+let micActive=false;
+function toggleMic(){
+  if(micActive){stopMic();return;}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR) return;
+  const rec=new SR(); rec.lang='en-US'; rec.continuous=false; rec.interimResults=false;
+  rec.onstart=()=>{micActive=true;$('iv-mic').classList.add('listening');};
+  rec.onresult=e=>{
+    const t=Array.from(e.results).map(r=>r[0].transcript).join(' ').trim();
+    if(t){$('iv-input').value=($('iv-input').value+' '+t).trim();$('iv-send').disabled=false;}
+    setTimeout(()=>sendAnswer(),300);
+  };
+  rec.onend=rec.onerror=()=>{micActive=false;$('iv-mic')?.classList.remove('listening');};
+  rec.start(); S.rec=rec;
+}
+function stopMic(){ S.rec?.stop(); micActive=false; $('iv-mic')?.classList.remove('listening'); }
+
+// ═══════════════════════════════════════════════════════════
+//  CAMERA + PROCTORING
+// ═══════════════════════════════════════════════════════════
+async function startCamera(id){
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+    const vid=$(id+'-video'), msg=$(id+'-cam-msg');
+    vid.srcObject=stream; vid.style.display='block'; msg.style.display='none';
+    S[id+'Stream']=stream;
+    // Basic proctoring: check every 8s
+    S[id+'ProcInt']=setInterval(()=>simulateProctoring(id),8000);
+  }catch{
+    $(id+'-cam-msg').innerHTML='<span style="font-size:22px">📷</span><span style="font-size:9px;color:var(--text2)">Camera unavailable</span>';
+  }
+}
+function stopCamera(id){
+  clearInterval(S[id+'ProcInt']);
+  S[id+'Stream']?.getTracks().forEach(t=>t.stop());
+  S[id+'Stream']=null;
+  const v=$(id+'-video'); if(v){v.srcObject=null;v.style.display='none';}
+  const m=$(id+'-cam-msg'); if(m) m.style.display='flex';
+}
+// Simulated proctoring (no real face-detection without an API)
+function simulateProctoring(id){
+  const badge=$(id+'-face-badge');
+  if(badge) badge.innerHTML=`<span style="width:5px;height:5px;border-radius:50%;background:#639922;display:inline-block"></span> Face visible`;
+}
+function addProcWarn(w){
+  S.procWarnings.push(w);
+  const n=S.procWarnings.length;
+  $('iv-warns').textContent=n; $('iv-warns').style.color=n>2?'#E24B4A':n>0?'#BA7517':'#639922';
+  const log=$('iv-warn-log'); log.style.display='block';
+  log.innerHTML+=`<div style="font-size:10px;color:var(--red);margin-bottom:2px">⚠ ${w}</div>`;
+}
+
+// Tab-switch proctoring
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    const sc=document.querySelector('.screen.active')?.id;
+    if(sc==='s-interview'||sc==='s-intro'){
+      S.tabSwitches++;
+      if(sc==='s-interview'){
+        $('iv-tabs').textContent=S.tabSwitches;
+        addProcWarn(`Tab switch at Q${S.qCount}`);
+      } else {
+        $('intro-tabs').textContent=S.tabSwitches;
+        $('intro-warns').textContent=S.tabSwitches;
+      }
+    }
+  }
+});
+
+// ═══════════════════════════════════════════════════════════
+//  DOMAIN MANAGER
+// ═══════════════════════════════════════════════════════════
+function openDomainMgr(){ $('domain-modal').style.display='flex'; setDomTab('manage'); renderDomList(); }
+function closeDomainMgr(){ $('domain-modal').style.display='none'; }
+function setDomTab(t){
+  S.domTab=t;
+  $('dom-manage').style.display=t==='manage'?'block':'none';
+  $('dom-add').style.display  =t==='add'   ?'block':'none';
+  document.querySelectorAll('#dom-tabs-row .tab').forEach((b,i)=>{
+    b.classList.toggle('active',(i===0&&t==='manage')||(i===1&&t==='add'));
+  });
+  if(t==='add') initAddTab();
+}
+function renderDomList(){
+  const list=$('dom-list');
+  if(!S.domains.length){list.innerHTML='<div style="font-size:13px;color:var(--text2);text-align:center;padding:20px">No domains yet.</div>';return;}
+  list.innerHTML=S.domains.map(d=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:6px">
+      <span style="font-size:18px">${d.icon}</span>
+      <div style="flex:1"><div style="font-size:13px;font-weight:500">${d.label}</div>
+        <div style="font-size:11px;color:var(--text2)">${d.questions?.length||0} questions · ${d.desc}</div></div>
+      <button class="btn btn-ghost" style="font-size:11px;padding:4px 8px;color:var(--red);border-color:var(--red-l)" onclick="removeDomain('${d.id}')">✕</button>
+    </div>`).join('');
+}
+function removeDomain(id){
+  if(!confirm('Remove this domain?')) return;
+  S.domains=S.domains.filter(d=>d.id!==id);
+  if(S.selectedDomain===id) S.selectedDomain=null;
+  localStorage.setItem('ph_domains',JSON.stringify(S.domains));
+  renderDomList(); renderDomainGrid();
+}
+function initAddTab(){
+  S.qMode='manual'; S.pendingManualQs=['']; S.selectedTemplate=null; S.aiGenerated=[];
+  $('new-domain-name').value=''; $('new-domain-icon').value=''; $('new-domain-desc').value='';
+  $('bulk-text').value=''; $('bulk-count').textContent='0 question(s) detected';
+  document.querySelectorAll('.qmode-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
+  $('qm-manual').style.display='block'; $('qm-template').style.display='none'; $('qm-bulk').style.display='none';
+  renderQRows(); renderTplGrid();
+}
+function setQMode(m){
+  S.qMode=m;
+  document.querySelectorAll('.qmode-btn').forEach(b=>{
+    b.classList.toggle('active',b.textContent.trim().toLowerCase().includes(m.replace('bulk','bulk')));
+  });
+  // fix active by index
+  const modes=['manual','template','bulk'];
+  document.querySelectorAll('.qmode-btn').forEach((b,i)=>b.classList.toggle('active',modes[i]===m));
+  $('qm-manual').style.display  =m==='manual'  ?'block':'none';
+  $('qm-template').style.display=m==='template'?'block':'none';
+  $('qm-bulk').style.display    =m==='bulk'    ?'block':'none';
+}
+function renderQRows(){
+  $('q-rows').innerHTML=S.pendingManualQs.map((q,i)=>`
+    <div class="flex" style="margin-bottom:6px">
+      <input class="input" style="flex:1" value="${q.replace(/"/g,'&quot;')}" placeholder="Question ${i+1}…" oninput="S.pendingManualQs[${i}]=this.value;updateQCount()"/>
+      <button class="btn btn-ghost" style="padding:6px 9px;flex-shrink:0;color:var(--red)" onclick="removeQRow(${i})">✕</button>
+    </div>`).join('');
+  updateQCount();
+}
+function addQRow(){ S.pendingManualQs.push(''); renderQRows(); }
+function removeQRow(i){ S.pendingManualQs.splice(i,1); renderQRows(); }
+function updateQCount(){
+  const n=S.pendingManualQs.filter(q=>q.trim()).length;
+  $('q-count-label').textContent=`${n} question${n!==1?'s':''} ready`;
+}
+function renderTplGrid(){
+  $('tpl-grid').innerHTML=Object.entries(TEMPLATES).map(([name,t])=>`
+    <button class="tpl-btn${S.selectedTemplate===name?' active':''}" onclick="selectTemplate('${name}')">
+      <span>${t.icon}</span>${name}
+    </button>`).join('');
+}
+function selectTemplate(name){
+  S.selectedTemplate=name;
+  renderTplGrid();
+  const t=TEMPLATES[name];
+  $('tpl-preview-list').innerHTML=t.questions.map((q,i)=>`
+    <div style="font-size:12px;padding:4px 8px;background:var(--bg3);border-radius:6px;color:var(--text2)">
+      <span style="color:var(--purple);font-weight:600">${i+1}.</span> ${q}
+    </div>`).join('');
+  show('tpl-preview');
+}
+function useTemplate(){
+  if(!S.selectedTemplate) return;
+  if(!$('new-domain-name').value.trim()) $('new-domain-name').value=S.selectedTemplate;
+  if(!$('new-domain-icon').value.trim()) $('new-domain-icon').value=TEMPLATES[S.selectedTemplate].icon;
+  if(!$('new-domain-desc').value.trim()) $('new-domain-desc').value=TEMPLATES[S.selectedTemplate].desc;
+}
+function updateBulkCount(){
+  const n=$('bulk-text').value.split('\n').filter(l=>l.trim()).length;
+  $('bulk-count').textContent=`${n} question(s) detected`;
+}
+function addNewDomain(){
+  const name=$('new-domain-name').value.trim();
+  if(!name){alert('Please enter a domain name.');return;}
+  let qs=[];
+  if(S.qMode==='manual')    qs=S.pendingManualQs.filter(q=>q.trim());
+  else if(S.qMode==='template'&&S.selectedTemplate) qs=TEMPLATES[S.selectedTemplate].questions;
+  else if(S.qMode==='bulk') qs=$('bulk-text').value.split('\n').filter(l=>l.trim());
+  if(!qs.length){alert('Add at least one question.');return;}
+  S.domains.push({id:uid(),label:name,icon:$('new-domain-icon').value||'📚',desc:$('new-domain-desc').value.trim()||name,questions:qs});
+  localStorage.setItem('ph_domains',JSON.stringify(S.domains));
+  setDomTab('manage'); renderDomainGrid();
+}
+
+// ═══════════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════════
+window.speechSynthesis?.getVoices();
+window.speechSynthesis?.addEventListener('voiceschanged',()=>{});
+setScreen('auth');
+</script>
+</body>
+</html>
